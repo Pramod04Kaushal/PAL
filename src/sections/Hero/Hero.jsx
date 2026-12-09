@@ -18,13 +18,13 @@ function Hero() {
                         </span>
 
                         <h1>
-                            Quality Freshwater Fish
+                            Quality Fish
                             <br />
-                            Raised With Care
+                            Raised with Care
                         </h1>
 
                         <p>
-                            Explore our collection of healthy Guppy, Betta, Koi and aquarium fish, carefully bred and raised at PAL Fish Farm in Sri Lanka.
+                            Explore our collection of healthy Guppy, Betta, Molly and aquarium fish, carefully bred and raised at PAL Fish Farm in Sri Lanka.
                         </p>
 
                         <div className="hero-buttons">

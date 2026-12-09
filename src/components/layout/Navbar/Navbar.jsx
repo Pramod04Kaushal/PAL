@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import "./Navbar.css";
 import Logo from "../../ui/Logo/Logo";
@@ -10,7 +11,9 @@ function Navbar() {
 
     useEffect(() => {
 
-        const sections = document.querySelectorAll("section[id]");
+        const sections = document.querySelectorAll(
+            "section[id], footer[id]"
+        );
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -35,12 +38,36 @@ function Navbar() {
         });
 
         return () => {
-            sections.forEach((section) => {
-                observer.unobserve(section);
-            });
+            observer.disconnect();
         };
 
     }, []);
+
+    const handleContactClick = (e) => {
+
+        e.preventDefault();
+
+        setMenuOpen(false);
+        setActiveSection("contact");
+
+        const contactSection = document.getElementById("contact");
+
+        if (contactSection) {
+
+            contactSection.scrollIntoView({
+                behavior: "smooth",
+            });
+
+        } else {
+
+            window.scrollTo({
+                top: document.documentElement.scrollHeight,
+                behavior: "smooth",
+            });
+
+        }
+
+    };
 
     return (
         <header className="navbar">
@@ -78,14 +105,6 @@ function Navbar() {
                     </a>
 
                     <a
-                        href="#services"
-                        className={activeSection === "services" ? "active" : ""}
-                        onClick={() => setMenuOpen(false)}
-                    >
-                        Services
-                    </a>
-
-                    <a
                         href="#gallery"
                         className={activeSection === "gallery" ? "active" : ""}
                         onClick={() => setMenuOpen(false)}
@@ -93,31 +112,10 @@ function Navbar() {
                         Gallery
                     </a>
 
-                    <a href="#blog">
-
-                        Blog
-                    </a>
-
                     <a
-                        href="#"
-                        className={
-                            activeSection === "contact"
-                                ? "active"
-                                : ""
-                        }
-                        onClick={(e) => {
-
-                            e.preventDefault();
-
-                            setActiveSection("contact");
-                            setMenuOpen(false);
-
-                            window.scrollTo({
-                                top: document.documentElement.scrollHeight,
-                                behavior: "smooth",
-                            });
-
-                        }}
+                        href="#contact"
+                        className={activeSection === "contact" ? "active" : ""}
+                        onClick={handleContactClick}
                     >
                         Contact
                     </a>
