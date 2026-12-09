@@ -1,54 +1,320 @@
 /* ==========================================================
-   FISH VARIETIES
+   FISH VARIETIES PAGE
 ========================================================== */
 
 .fish-varieties {
-    padding-top: var(--space-4);
+    min-height: 60vh;
+    padding-top: 28px;
     padding-bottom: var(--space-13);
 }
 
 
 /* ==========================================================
-   BACK
+   PAGE HEADER
 ========================================================== */
 
-.fish-varieties-back {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-
-    margin-bottom: var(--space-5);
-
-    color: var(--text-secondary);
-
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-medium);
-
-    transition: all var(--transition);
+.fish-varieties-header {
+    margin-bottom: 30px;
 }
 
-.fish-varieties-back:hover {
+.fish-varieties-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.fish-varieties-title {
+    flex: 1;
+    min-width: 0;
+    max-width: 650px;
+}
+
+.fish-varieties-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+
     color: var(--primary);
-    transform: translateX(-3px);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.fish-varieties-title h1 {
+    margin: 0 0 12px;
+
+    color: var(--text);
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: var(--fw-bold);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.fish-varieties-title p {
+    max-width: 550px;
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    line-height: 1.8;
 }
 
 
 /* ==========================================================
-   HERO
+   SEARCH AND VARIETY COUNT
 ========================================================== */
 
-.fish-varieties-hero {
-    padding-bottom: var(--space-12);
+.fish-varieties-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 16px;
 }
 
-.fish-varieties-hero-card {
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
+/* Search container */
+
+.fish-varieties-search {
+    display: flex;
     align-items: center;
+    justify-content: center;
 
-    gap: var(--space-10);
+    width: 190px;
+    height: 54px;
 
-    min-height: 420px;
+    overflow: hidden;
+
+    border: 1px solid color-mix(in srgb,
+            var(--primary) 35%,
+            var(--border));
+
+    border-radius: 50px;
+
+    background: var(--bg-card);
+
+    transition:
+        width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Expanded search */
+
+.fish-varieties-search.is-open {
+    width: 350px;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px color-mix(in srgb,
+            var(--primary) 10%,
+            transparent),
+        0 8px 25px rgba(0, 130, 170, 0.08);
+}
+
+/* Search trigger */
+
+.search-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+
+    border: none;
+    border-radius: inherit;
+
+    background: transparent;
+    color: var(--primary);
+
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.search-trigger:hover {
+    background: color-mix(in srgb,
+            var(--primary) 8%,
+            transparent);
+}
+
+.search-trigger svg {
+    flex-shrink: 0;
+}
+
+/* Search icon */
+
+.fish-varieties-search .search-icon {
+    flex-shrink: 0;
+    margin-left: 18px;
+    color: var(--primary);
+}
+
+/* Search input */
+
+.fish-varieties-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0 12px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: var(--fs-sm);
+}
+
+.fish-varieties-search input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+/* Remove browser search decorations */
+
+.fish-varieties-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+/* Close button */
+
+.search-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--bg);
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.search-close:hover {
+    background: color-mix(in srgb,
+            var(--primary) 10%,
+            transparent);
+
+    color: var(--primary);
+    transform: rotate(90deg);
+}
+
+/* Variety count */
+
+.fish-varieties-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    padding-left: 16px;
+
+    border-left: 1px solid var(--border);
+}
+
+.fish-varieties-count strong {
+    color: var(--text);
+    font-size: 27px;
+    font-weight: var(--fw-bold);
+    line-height: 1.1;
+}
+
+.fish-varieties-count span {
+    margin-top: 6px;
+
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   RESULTS INFORMATION
+========================================================== */
+
+.fish-varieties-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.fish-varieties-results p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: var(--fs-xs);
+}
+
+.fish-varieties-results strong {
+    color: var(--text);
+    font-weight: var(--fw-semibold);
+}
+
+
+/* ==========================================================
+   VARIETY GRID
+========================================================== */
+
+.fish-varieties-list {
+    padding-top: 0;
+}
+
+.fish-varieties-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.fish-varieties-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    width: 100%;
+    min-height: 300px;
+
+    padding: 40px 20px;
 
     background: transparent;
     border: none;
@@ -56,185 +322,61 @@
     box-shadow: none;
 }
 
+.fish-varieties-empty-icon {
+    display: grid;
+    place-items: center;
 
-/* ==========================================================
-   HERO IMAGE
-========================================================== */
+    width: 58px;
+    height: 58px;
+    margin-bottom: 18px;
 
-.fish-varieties-hero-image {
-    height: 420px;
+    border-radius: 50%;
 
-    overflow: hidden;
+    background: color-mix(in srgb,
+            var(--primary) 10%,
+            transparent);
 
-    border-radius: var(--radius-xl);
-
-    background: #000;
+    color: var(--primary);
 }
 
-.fish-varieties-hero-image img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
-    object-position: center;
-
-    transition: transform 0.6s ease;
+.fish-varieties-empty h2 {
+    margin: 0 0 9px;
+    color: var(--text);
+    font-size: var(--fs-xl);
 }
 
-.fish-varieties-hero-image:hover img {
-    transform: scale(1.035);
+.fish-varieties-empty p {
+    max-width: 430px;
+    margin: 0 0 18px;
+
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-loose);
 }
 
-
-/* ==========================================================
-   HERO INFO
-========================================================== */
-
-.fish-varieties-hero-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    padding: var(--space-5) 0;
-}
-
-.fish-varieties-category {
+.fish-varieties-empty-button {
     display: inline-flex;
-    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
 
-    margin-bottom: var(--space-4);
-    padding: 8px 16px;
+    padding: 10px 18px;
 
-    border-radius: var(--radius-pill);
+    border: none;
+    border-radius: var(--radius-md);
 
     background: var(--primary);
     color: #fff;
 
+    font-family: inherit;
     font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
+
+    cursor: pointer;
+    transition: opacity 0.2s ease;
 }
 
-.fish-varieties-hero-info h1 {
-    margin-bottom: var(--space-4);
-
-    color: var(--text);
-
-    font-size: var(--fs-5xl);
-    line-height: var(--lh-tight);
-}
-
-.fish-varieties-hero-info>p {
-    max-width: 460px;
-
-    margin-bottom: var(--space-7);
-
-    color: var(--text-secondary);
-
-    font-size: var(--fs-md);
-    line-height: var(--lh-loose);
-}
-
-
-/* ==========================================================
-   DETAILS
-========================================================== */
-
-.fish-varieties-details {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: var(--space-4);
-
-    padding-top: var(--space-5);
-
-    border-top: 1px solid var(--border);
-}
-
-.fish-varieties-details div {
-    display: flex;
-    flex-direction: column;
-
-    gap: 5px;
-}
-
-.fish-varieties-details span {
-    color: var(--text-secondary);
-
-    font-size: var(--fs-xs);
-}
-
-.fish-varieties-details strong {
-    color: var(--text);
-
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-semibold);
-}
-
-
-/* ==========================================================
-   COLLECTION
-========================================================== */
-
-.fish-varieties-list {
-    padding-bottom: var(--space-5);
-}
-
-.fish-varieties-heading {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-
-    gap: var(--space-8);
-
-    margin-bottom: var(--space-6);
-}
-
-.fish-varieties-heading>div>span {
-    display: block;
-
-    margin-bottom: var(--space-2);
-
-    color: var(--primary);
-
-    font-size: var(--fs-xs);
-
-    font-weight: var(--fw-bold);
-
-    letter-spacing: 0.12em;
-}
-
-.fish-varieties-heading h2 {
-    color: var(--text);
-
-    font-size: var(--fs-3xl);
-
-    line-height: var(--lh-tight);
-}
-
-.fish-varieties-heading p {
-    max-width: 360px;
-
-    color: var(--text-secondary);
-
-    font-size: var(--fs-sm);
-
-    line-height: var(--lh-loose);
-}
-
-
-/* ==========================================================
-   GRID
-========================================================== */
-
-.fish-varieties-grid {
-    display: grid;
-
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-
-    gap: var(--space-5);
+.fish-varieties-empty-button:hover {
+    opacity: 0.85;
 }
 
 
@@ -244,7 +386,6 @@
 
 .fish-varieties-not-found {
     min-height: 70vh;
-
     padding-top: calc(var(--header-height) + var(--space-10));
 }
 
@@ -254,83 +395,173 @@
     gap: var(--space-2);
 
     margin-top: var(--space-5);
-
     color: var(--primary);
 }
 
 
 /* ==========================================================
-   RESPONSIVE
+   LARGE TABLET
 ========================================================== */
 
 @media (max-width: 1100px) {
-
-    .fish-varieties-hero-card {
-        grid-template-columns: 1.15fr 0.85fr;
-    }
-
-    .fish-varieties-hero-info {
-        padding: var(--space-6);
-    }
-
-    .fish-varieties-hero-info h1 {
-        font-size: var(--fs-4xl);
-    }
-
     .fish-varieties-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .fish-varieties-search.is-open {
+        width: 300px;
     }
 }
 
 
+/* ==========================================================
+   TABLET
+========================================================== */
+
 @media (max-width: 800px) {
-
     .fish-varieties {
-        padding-top: calc(var(--header-height) + var(--space-3));
-    }
-
-    .fish-varieties-hero-card {
-        grid-template-columns: 1fr;
-    }
-
-    .fish-varieties-hero-image {
-        min-height: 350px;
-    }
-
-    .fish-varieties-hero-info {
-        padding: var(--space-7);
+        padding-top: 20px;
+        padding-bottom: var(--space-10);
     }
 
     .fish-varieties-heading {
         align-items: flex-start;
-        flex-direction: column;
+        gap: 24px;
+    }
+
+    .fish-varieties-actions {
+        gap: 10px;
+    }
+
+    .fish-varieties-search {
+        width: 165px;
+        height: 48px;
+    }
+
+    .fish-varieties-search.is-open {
+        width: 270px;
+    }
+
+    .fish-varieties-count {
+        min-width: 70px;
+        padding-left: 10px;
     }
 
     .fish-varieties-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
     }
 }
 
 
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 600px) {
+    .fish-varieties-header {
+        margin-bottom: 25px;
+    }
+
+    .fish-varieties-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+    }
+
+    .fish-varieties-title h1 {
+        font-size: var(--fs-2xl);
+    }
+
+    .fish-varieties-title p {
+        font-size: var(--fs-xs);
+    }
+
+    .fish-varieties-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .fish-varieties-search {
+        flex: 1;
+        width: auto;
+        height: 48px;
+    }
+
+    .fish-varieties-search.is-open {
+        width: auto;
+        flex: 1;
+    }
+
+    .search-trigger {
+        justify-content: flex-start;
+    }
+
+    .fish-varieties-count {
+        min-width: 75px;
+    }
+
+    .fish-varieties-results {
+        margin-bottom: 16px;
+    }
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
 @media (max-width: 500px) {
-
-    .fish-varieties-hero-image {
-        min-height: 280px;
+    .fish-varieties {
+        padding-top: 16px;
+        padding-bottom: var(--space-8);
     }
 
-    .fish-varieties-hero-info {
-        padding: var(--space-5);
-    }
-
-    .fish-varieties-hero-info h1 {
-        font-size: var(--fs-3xl);
-    }
-
-    .fish-varieties-details {
-        grid-template-columns: 1fr;
+    .fish-varieties-eyebrow {
+        margin-bottom: 9px;
     }
 
     .fish-varieties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .fish-varieties-count strong {
+        font-size: 23px;
+    }
+
+    .search-trigger {
+        padding: 0 15px;
+        font-size: var(--fs-xs);
+    }
+}
+
+
+/* ==========================================================
+   EXTRA SMALL MOBILE
+========================================================== */
+
+@media (max-width: 360px) {
+    .fish-varieties-grid {
         grid-template-columns: 1fr;
+    }
+
+    .fish-varieties-count {
+        min-width: 65px;
+    }
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fish-varieties-search,
+    .search-trigger,
+    .search-close {
+        transition: none;
     }
 }

@@ -18,20 +18,20 @@ const fishVarieties = {
         },
         {
             id: 3,
-            name: "Plakat Betta",
+            name: "Red Plakat Betta",
             image: plakatBettaImage,
             status: "Available",
         },
 
         {
-            id: 3,
-            name: "Plakat Betta",
+            id: 4,
+            name: "Blue Plakat Betta",
             image: plakatBettaImage,
             status: "Available",
         },
         {
-            id: 3,
-            name: "Plakat Betta",
+            id: 5,
+            name: "White Plakat Betta",
             image: plakatBettaImage,
             status: "Available",
         },
