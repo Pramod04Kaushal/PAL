@@ -20,6 +20,8 @@ export function ThemeProvider({ children }) {
 
     useEffect(() => {
         document.body.className = `theme-${theme}`;
+        document.documentElement.className = `theme-${theme}`;
+
         localStorage.setItem("theme", theme);
     }, [theme]);
 

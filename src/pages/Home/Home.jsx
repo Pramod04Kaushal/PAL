@@ -12,14 +12,13 @@ function Home() {
                 <Hero />
             </section>
 
-            <section id="about">
-                <About />
-            </section>
-
             <section id="fish">
                 <Fish />
             </section>
 
+            <section id="about">
+                <About />
+            </section>
 
             <section id="gallery">
                 <GalleryPreview />
