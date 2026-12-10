@@ -1,5 +1,6 @@
 import Container from "../../components/ui/Container/Container";
 import Button from "../../components/ui/Button/Button";
+import heroImage from "../../assets/images/Farm/bettafish7.png";
 
 import "./Hero.css";
 
@@ -42,9 +43,11 @@ function Hero() {
                     </div>
 
                     <div className="hero-image">
-
-                        Hero Image
-
+                        <img
+                            src={heroImage}
+                            alt="PAL Fish Farm facilities"
+                            className="hero-image-img"
+                        />
                     </div>
 
                 </div>
