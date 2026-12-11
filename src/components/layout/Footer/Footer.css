@@ -463,3 +463,175 @@
     }
 
 }
+
+
+/* ==========================================================
+   FOOTER - THEME SUPPORT
+========================================================== */
+
+/* Default: DARK THEME */
+
+.footer {
+    background: linear-gradient(135deg,
+            #07131A 0%,
+            #091923 100%);
+
+    color: #FFFFFF;
+
+    border-top: 1px solid rgba(0, 184, 217, .12);
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+.footer-logo-main {
+    color: #FFFFFF;
+}
+
+.footer-description {
+    color: #AAB7C1;
+}
+
+.footer-column h3 {
+    color: #FFFFFF;
+}
+
+.footer-contact-item span {
+    color: #7F8D98;
+}
+
+.footer-contact-item a,
+.footer-contact-item p {
+    color: #D7DEE3;
+}
+
+.footer-bottom {
+    background: rgba(0, 0, 0, .08);
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.footer-bottom p {
+    color: #71808B;
+}
+
+
+/* ==========================================================
+   LIGHT THEME
+========================================================== */
+
+body.theme-light .footer {
+
+    background: linear-gradient(135deg,
+            #F1F7FA 0%,
+            #E8F3F7 100%);
+
+    color: #111827;
+
+    border-top: 1px solid rgba(0, 139, 181, .15);
+}
+
+
+/* Brand */
+
+body.theme-light .footer-logo-main {
+    color: #111827;
+}
+
+body.theme-light .footer-description {
+    color: #526170;
+}
+
+
+/* Column headings */
+
+body.theme-light .footer-column h3 {
+    color: #111827;
+}
+
+
+/* Contact information */
+
+body.theme-light .footer-contact-item span {
+    color: #718096;
+}
+
+body.theme-light .footer-contact-item a,
+body.theme-light .footer-contact-item p {
+    color: #374151;
+}
+
+
+/* Social buttons */
+
+body.theme-light .footer-social {
+    background: rgba(255, 255, 255, .75);
+
+    border-color: rgba(0, 0, 0, .10);
+
+    color: #263746;
+}
+
+body.theme-light .footer-social:hover {
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: #FFFFFF;
+}
+
+
+/* Contact icons */
+
+body.theme-light .footer-contact-icon {
+    background: rgba(0, 139, 181, .08);
+
+    border-color: rgba(0, 139, 181, .18);
+
+    color: var(--primary);
+}
+
+body.theme-light .footer-contact-item:hover .footer-contact-icon {
+    background: rgba(0, 139, 181, .15);
+
+    border-color: rgba(0, 139, 181, .35);
+}
+
+
+/* Google Maps */
+
+body.theme-light .footer-map {
+    background: rgba(0, 139, 181, .07);
+
+    border-color: rgba(0, 139, 181, .2);
+
+    color: var(--primary);
+}
+
+body.theme-light .footer-map:hover {
+    background: rgba(0, 139, 181, .14);
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+}
+
+
+/* Bottom bar */
+
+body.theme-light .footer-bottom {
+    background: rgba(255, 255, 255, .35);
+
+    border-top: 1px solid rgba(0, 0, 0, .08);
+}
+
+body.theme-light .footer-bottom p {
+    color: #718096;
+}
+
+
+/* Decorative PAL */
+
+body.theme-light .footer-main::after {
+    color: rgba(0, 139, 181, .035);
+}
