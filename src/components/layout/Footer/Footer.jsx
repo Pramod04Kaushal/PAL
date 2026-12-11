@@ -86,7 +86,7 @@ function Footer() {
                             </a>
 
                             <a
-                                href="#"
+                                href="https://www.youtube.com/@PAL-AquaLife"
                                 className="footer-social"
                                 aria-label="YouTube"
                                 data-label="YouTube"

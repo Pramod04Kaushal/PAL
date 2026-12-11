@@ -87,7 +87,13 @@ function Navbar() {
                     >
                         Home
                     </a>
-
+                    <a
+                        href="#fish"
+                        className={activeSection === "fish" ? "active" : ""}
+                        onClick={() => setMenuOpen(false)}
+                    >
+                        Our Fish
+                    </a>
                     <a
                         href="#about"
                         className={activeSection === "about" ? "active" : ""}
@@ -96,13 +102,7 @@ function Navbar() {
                         About Us
                     </a>
 
-                    <a
-                        href="#fish"
-                        className={activeSection === "fish" ? "active" : ""}
-                        onClick={() => setMenuOpen(false)}
-                    >
-                        Our Fish
-                    </a>
+
 
                     <a
                         href="#gallery"
