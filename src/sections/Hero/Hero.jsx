@@ -1,6 +1,6 @@
 import Container from "../../components/ui/Container/Container";
 import Button from "../../components/ui/Button/Button";
-import heroImage from "../../assets/images/Farm/bettafish7.png";
+import heroImage from "../../assets/images/Hero/bettafish7.png";
 
 import "./Hero.css";
 

@@ -4,24 +4,61 @@ import Container from "../../components/ui/Container/Container";
 
 import { ArrowUpRight } from "lucide-react";
 
-import farmImage from "../../assets/images/Farm/1.jpg";
+import { useState, useEffect } from "react";
+
+// Automatically import all farm images
+const farmImages = Object.entries(
+    import.meta.glob("../../assets/images/Farm/*.{jpg,jpeg,png,webp}", {
+        eager: true,
+        query: "?url",
+        import: "default",
+    })
+)
+    .sort(([a], [b]) =>
+        a.localeCompare(b, undefined, {
+            numeric: true,
+            sensitivity: "base",
+        })
+    )
+    .map(([, image]) => image);
 
 function About() {
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+    useEffect(() => {
+
+        if (farmImages.length <= 1) return;
+
+        const interval = setInterval(() => {
+            setCurrentImageIndex((previousIndex) =>
+                (previousIndex + 1) % farmImages.length
+            );
+        }, 8000);
+
+        return () => clearInterval(interval);
+
+    }, []);
     return (
         <section className="about">
             <Container>
 
                 <div className="about-content">
 
-                    {/* FARM IMAGE */}
+                    {/* FARM IMAGE SLIDESHOW */}
                     <div className="about-image">
 
-                        <img
-                            src={farmImage}
-                            alt="PAL Fish Farm breeding facilities"
-                            className="about-farm-photo"
-                            loading="lazy"
-                        />
+                        {farmImages.length > 0 ? (
+                            <img
+                                key={farmImages[currentImageIndex]}
+                                src={farmImages[currentImageIndex]}
+                                alt="PAL Fish Farm breeding facilities"
+                                className="about-farm-photo"
+                            />
+                        ) : (
+                            <div className="about-image-placeholder">
+                                Farm images unavailable
+                            </div>
+                        )}
 
                     </div>
 
@@ -91,7 +128,7 @@ function About() {
 
                                 {/* YouTube */}
                                 <a
-                                    href="https://www.youtube.com/@YOUR_CHANNEL"
+                                    href="https://www.youtube.com/@PAL-AquaLife"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="about-social-link youtube"
@@ -121,7 +158,7 @@ function About() {
 
                                 {/* Facebook */}
                                 <a
-                                    href="https://www.facebook.com/YOUR_PAGE"
+                                    href="https://www.facebook.com/profile.php?id=61556134812388"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="about-social-link facebook"
