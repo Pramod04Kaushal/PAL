@@ -103,15 +103,6 @@ function Navbar() {
                     </a>
 
 
-
-                    <a
-                        href="#gallery"
-                        className={activeSection === "gallery" ? "active" : ""}
-                        onClick={() => setMenuOpen(false)}
-                    >
-                        Gallery
-                    </a>
-
                     <a
                         href="#contact"
                         className={activeSection === "contact" ? "active" : ""}

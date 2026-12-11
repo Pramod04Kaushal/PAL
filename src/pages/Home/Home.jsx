@@ -20,9 +20,7 @@ function Home() {
                 <About />
             </section>
 
-            <section id="gallery">
-                <GalleryPreview />
-            </section>
+
         </>
     );
 }
