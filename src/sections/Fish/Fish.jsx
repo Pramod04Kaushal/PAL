@@ -11,7 +11,7 @@ function Fish() {
 
                 <SectionHeader
                     badge="Our Fish"
-                    title="Our Premium Fish Collection"
+                    title="Our Collection"
                     description="Discover our carefully bred collection of healthy freshwater fish, raised with exceptional care and quality."
                     align="center"
                 />

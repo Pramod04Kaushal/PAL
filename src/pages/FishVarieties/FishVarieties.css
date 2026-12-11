@@ -565,3 +565,43 @@
         transition: none;
     }
 }
+
+
+/* ==========================================================
+   SEARCH BUTTON - TEXT COLOUR ONLY
+========================================================== */
+
+/* DARK MODE */
+body.theme-dark .search-trigger,
+body.theme-dark .fish-varieties-search .search-icon {
+    color: #FFFFFF;
+}
+
+body.theme-dark .fish-varieties-search input {
+    color: #FFFFFF;
+}
+
+
+/* LIGHT MODE */
+body.theme-light .search-trigger,
+body.theme-light .fish-varieties-search .search-icon {
+    color: #000000;
+}
+
+body.theme-light .fish-varieties-search input {
+    color: #000000;
+}
+
+/* DARK MODE - WHITE TEXT AND HOVER */
+body.theme-dark .search-trigger,
+body.theme-dark .search-trigger:hover,
+body.theme-dark .search-trigger:hover .search-icon {
+    color: #FFFFFF;
+}
+
+/* LIGHT MODE - BLACK TEXT AND HOVER */
+body.theme-light .search-trigger,
+body.theme-light .search-trigger:hover,
+body.theme-light .search-trigger:hover .search-icon {
+    color: #000000;
+}
