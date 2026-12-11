@@ -3,11 +3,14 @@
 ========================================================== */
 
 .fish-variety-card {
+    position: relative;
+
     display: flex;
     flex-direction: column;
 
     min-width: 0;
     height: 100%;
+
     overflow: hidden;
 
     background: var(--bg-card);
@@ -15,12 +18,10 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
 
-    cursor: pointer;
-
     transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
 }
 
 
@@ -48,18 +49,36 @@
     object-fit: cover;
     object-position: center;
 
-    transition: transform 0.6s ease;
+    transition: transform .65s cubic-bezier(.2, .7, .3, 1);
+}
+
+
+/* Subtle image overlay */
+
+.fish-variety-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, .10),
+            transparent 35%,
+            rgba(0, 0, 0, .08));
+
+    pointer-events: none;
 }
 
 
 /* ==========================================================
-   AVAILABILITY STATUS
+   AVAILABILITY
 ========================================================== */
 
 .fish-variety-status {
     position: absolute;
-    top: 13px;
-    right: 13px;
+
+    top: 14px;
+    right: 14px;
 
     z-index: 2;
 
@@ -69,18 +88,19 @@
 
     padding: 8px 12px;
 
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, .96);
 
     color: #182230;
 
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 999px;
 
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
+    font-size: 11px;
+    font-weight: 650;
+
     line-height: 1;
 
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
 }
 
 .fish-variety-status-dot {
@@ -95,18 +115,16 @@
 }
 
 
-/* ==========================================================
-   DARK MODE
-========================================================== */
+/* Dark theme */
 
 [data-theme="dark"] .fish-variety-status {
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(15, 23, 42, .94);
 
     color: #ffffff;
 
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, .12);
 
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
 }
 
 [data-theme="dark"] .fish-variety-status-dot {
@@ -124,24 +142,37 @@
 
     flex: 1;
 
-    min-height: 150px;
+    min-height: 145px;
 
     padding: 20px;
 }
 
-.fish-variety-label {
-    display: block;
 
-    margin-bottom: 9px;
+/* ==========================================================
+   VARIETY LABEL
+========================================================== */
+
+.fish-variety-label {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    margin-bottom: 10px;
 
     color: var(--primary);
 
     font-size: 10px;
     font-weight: var(--fw-bold);
 
-    letter-spacing: 0.13em;
+    letter-spacing: .14em;
     text-transform: uppercase;
 }
+
+
+/* ==========================================================
+   FISH NAME
+========================================================== */
 
 .fish-variety-name {
     margin: 0;
@@ -151,56 +182,85 @@
     font-size: var(--fs-lg);
     font-weight: var(--fw-semibold);
 
-    line-height: var(--lh-tight);
+    line-height: 1.35;
 
     overflow-wrap: break-word;
 }
 
 
 /* ==========================================================
-   CARD FOOTER
+   VIDEO ACTION
 ========================================================== */
 
 .fish-variety-footer {
     display: flex;
     align-items: center;
+
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+
+/* Complete clickable row */
+
+.fish-variety-view {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
 
     gap: 12px;
 
-    margin-top: auto;
-    padding-top: 20px;
-}
-
-.fish-variety-view {
     color: var(--text-secondary);
 
     font-size: var(--fs-sm);
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-semibold);
 
-    transition: color 0.3s ease;
+    text-decoration: none;
+
+    transition: color .3s ease;
 }
 
+
+/* Disabled video */
+
+/* Unavailable video state */
+
+.fish-variety-view.disabled {
+    color: var(--text-secondary);
+    opacity: .55;
+}
+
+.fish-variety-view.disabled .fish-variety-arrow {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+
+/* YouTube icon container */
+
 .fish-variety-arrow {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 35px;
-    height: 35px;
-
-    flex-shrink: 0;
-
     border-radius: 50%;
 
-    background: var(--bg-secondary);
+    background: rgba(230, 33, 23, .10);
 
-    color: var(--primary);
+    color: #E62117;
 
     transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease;
 }
 
 
@@ -211,9 +271,9 @@
 @media (hover: hover) {
 
     .fish-variety-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-6px);
 
-        border-color: rgba(0, 157, 204, 0.35);
+        border-color: rgba(0, 157, 204, .35);
 
         box-shadow: var(--shadow-lg);
     }
@@ -222,18 +282,29 @@
         transform: scale(1.055);
     }
 
-    .fish-variety-card:hover .fish-variety-view {
+    .fish-variety-view:not(.disabled):hover {
         color: var(--primary);
     }
 
-    .fish-variety-card:hover .fish-variety-arrow {
-        background: var(--primary);
-
+    .fish-variety-view:not(.disabled):hover .fish-variety-arrow {
+        background: #E62117;
         color: #ffffff;
-
-        transform: translateX(3px);
+        transform: scale(1.08);
     }
 
+    .fish-variety-card:hover .fish-variety-view.disabled {
+        color: var(--text-secondary);
+    }
+
+}
+
+/* Keyboard accessibility */
+
+.fish-variety-view:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+
+    border-radius: 6px;
 }
 
 
@@ -253,7 +324,7 @@
     }
 
     .fish-variety-footer {
-        padding-top: 17px;
+        padding-top: 18px;
     }
 
 }
@@ -275,7 +346,7 @@
     }
 
     .fish-variety-label {
-        margin-bottom: 7px;
+        margin-bottom: 8px;
         font-size: 9px;
     }
 
@@ -284,12 +355,12 @@
     }
 
     .fish-variety-footer {
-        padding-top: 15px;
+        padding-top: 16px;
     }
 
     .fish-variety-status {
-        top: 9px;
-        right: 9px;
+        top: 10px;
+        right: 10px;
 
         padding: 7px 10px;
     }
@@ -304,29 +375,21 @@
 @media (max-width: 380px) {
 
     .fish-variety-info {
-        padding: 12px;
+        padding: 13px;
     }
 
     .fish-variety-status {
-        top: 7px;
-        right: 7px;
+        top: 8px;
+        right: 8px;
 
-        padding: 6px 8px;
+        padding: 6px 9px;
 
         font-size: 10px;
     }
 
-    .fish-variety-footer {
-        gap: 6px;
-    }
-
-    .fish-variety-view {
-        font-size: var(--fs-xs);
-    }
-
     .fish-variety-arrow {
-        width: 30px;
-        height: 30px;
+        width: 34px;
+        height: 34px;
     }
 
 }
