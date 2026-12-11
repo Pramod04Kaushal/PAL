@@ -1,55 +1,40 @@
+/* ==========================================
+   FISH CARD
+========================================== */
+
 .fish-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
 
     background: var(--bg-card);
 
     border: 1px solid var(--border);
-
     border-radius: 24px;
 
     overflow: hidden;
 
-    transition: .35s ease;
-
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
 }
 
 .fish-card:hover {
-
-    transform: translateY(-10px);
+    transform: translateY(-7px);
 
     border-color: rgba(0, 139, 181, .35);
 
     box-shadow:
-        0 25px 60px rgba(0, 0, 0, .12),
-        0 0 0 1px rgba(0, 139, 181, .10);
-
+        0 20px 45px rgba(0, 0, 0, .12),
+        0 0 0 1px rgba(0, 139, 181, .08);
 }
 
-.fish-card {
-    position: relative;
-}
 
-.fish-card::after {
-
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    border-radius: inherit;
-
-    border: 2px solid transparent;
-
-    transition: .3s;
-
-    pointer-events: none;
-}
-
-.fish-card:hover::after {
-
-    border-color: rgba(0, 139, 181, .25);
-
-}
+/* ==========================================
+   IMAGE
+========================================== */
 
 .fish-image {
     position: relative;
@@ -57,63 +42,104 @@
     width: 100%;
     aspect-ratio: 4 / 3;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
     overflow: hidden;
 
-    background: linear-gradient(135deg,
-            rgba(0, 139, 181, .10),
-            rgba(0, 139, 181, .20));
+    background: var(--bg-secondary);
 }
 
 .fish-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+
     display: block;
-    transition: transform var(--transition);
+
+    object-fit: cover;
+
+    transition: transform .5s ease;
 }
 
 .fish-card:hover .fish-image img {
     transform: scale(1.05);
 }
 
-.fish-image::before {
-    content: "";
 
+/* ==========================================
+   AVAILABILITY STATUS
+========================================== */
+
+.fish-status {
     position: absolute;
-    inset: 0;
 
-    background: linear-gradient(to top,
-            rgba(0, 0, 0, .25),
-            transparent 60%);
+    top: 16px;
+    right: 16px;
 
-    opacity: 0;
+    z-index: 5;
 
-    transition: .35s;
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    border-radius: 999px;
+
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+
+    line-height: 1;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
-.fish-card:hover .fish-image::before {
-    opacity: 1;
+.fish-status.available {
+    background: rgba(22, 163, 74, .94);
+    color: #ffffff;
+}
+
+.fish-status.unavailable {
+    background: rgba(220, 38, 38, .94);
+    color: #ffffff;
+}
+
+.fish-status-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: currentColor;
 }
 
 
-
-
+/* ==========================================
+   CARD INFORMATION
+========================================== */
 
 .fish-info {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
     padding: var(--space-6);
 }
 
+
+/* ==========================================
+   CATEGORY
+========================================== */
+
 .fish-category {
-
     display: inline-flex;
-
     align-items: center;
 
-    padding: 8px 16px;
+    width: fit-content;
+
+    padding: 8px 15px;
 
     margin-bottom: var(--space-4);
 
@@ -124,104 +150,85 @@
     border-radius: 999px;
 
     font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
 
-    font-weight: 600;
-
-    width: fit-content;
-}
-
-.fish-category {
-    transition: all .3s ease;
+    transition:
+        background .3s ease,
+        color .3s ease;
 }
 
 .fish-card:hover .fish-category {
     background: var(--primary);
-    color: white;
+    color: #ffffff;
 }
 
-.fish-info h3 {
-    margin-bottom: var(--space-3);
+
+/* ==========================================
+   FISH NAME
+========================================== */
+
+.fish-name {
+    margin: 0 0 12px;
 
     color: var(--text);
+
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+
+    line-height: var(--lh-tight);
 }
 
-.fish-info p {
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.fish-description {
+    margin: 0;
+
     color: var(--text-secondary);
+
+    font-size: var(--fs-md);
 
     line-height: 1.7;
 }
 
+
+/* ==========================================
+   VIEW DETAILS
+========================================== */
+
 .fish-button {
-
-    margin-top: var(--space-5);
-
-    display: flex;
+    display: inline-flex;
     align-items: center;
+
+    width: fit-content;
+
     gap: 8px;
 
-    background: none;
+    margin-top: auto;
+    padding-top: var(--space-5);
 
+    background: none;
     border: none;
 
     color: var(--primary);
 
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+
+    text-decoration: none;
 
     cursor: pointer;
 
-    transition: .3s;
-
+    transition:
+        color .3s ease,
+        gap .3s ease;
 }
 
 .fish-button:hover {
-
-    color: var(--primary-dark);
-
-    gap: 14px;
-
-}
-
-.fish-name {
-
-    margin: 18px 0 12px;
-
-    font-size: var(--fs-xl);
-
-    color: var(--text);
-
-}
-
-.fish-description {
-
-    color: var(--text-secondary);
-
-    line-height: 1.8;
-
-}
-
-.fish-status {
-
-    position: absolute;
-
-    top: 18px;
-    right: 18px;
-
-    padding: 8px 14px;
-
-    background: rgba(22, 163, 74, .92);
-
-    color: white;
-
-    font-size: 12px;
-
-    font-weight: 600;
-
-    border-radius: 999px;
-
-    backdrop-filter: blur(10px);
-
-    z-index: 5;
-
+    color: var(--primary-hover);
+    gap: 13px;
 }
 
 .fish-arrow {
@@ -229,5 +236,41 @@
 }
 
 .fish-card:hover .fish-arrow {
-    transform: translateX(6px);
+    transform: translateX(3px);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .fish-info {
+        padding: var(--space-5);
+    }
+
+    .fish-name {
+        font-size: var(--fs-lg);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .fish-info {
+        padding: var(--space-4);
+    }
+
+    .fish-status {
+        top: 12px;
+        right: 12px;
+
+        padding: 7px 10px;
+    }
+
+    .fish-name {
+        font-size: var(--fs-lg);
+    }
+
 }

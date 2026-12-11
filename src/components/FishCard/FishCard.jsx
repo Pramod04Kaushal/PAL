@@ -1,8 +1,12 @@
+
 import "./FishCard.css";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function FishCard({ fish }) {
+
+    const isAvailable = fish.status?.toLowerCase() === "available";
+
     return (
         <article className="fish-card">
 
@@ -11,11 +15,18 @@ function FishCard({ fish }) {
                 <img
                     src={fish.image}
                     alt={fish.name}
+                    loading="lazy"
                 />
 
-                <span className="fish-status">
-                    {fish.status}
-                </span>
+                {fish.status && (
+                    <span
+                        className={`fish-status ${isAvailable ? "available" : "unavailable"
+                            }`}
+                    >
+                        <span className="fish-status-dot"></span>
+                        {fish.status}
+                    </span>
+                )}
 
             </div>
 
@@ -33,12 +44,11 @@ function FishCard({ fish }) {
                     {fish.description}
                 </p>
 
-
                 <Link
                     to={`/fish/${fish.slug}`}
                     className="fish-button"
                 >
-                    View Details
+                    View Varieties
 
                     <ArrowRight
                         size={18}
