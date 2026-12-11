@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import "./Footer.css";
 
@@ -10,39 +11,20 @@ import {
 
 import {
     FaFacebookF,
-    FaInstagram,
     FaYoutube,
     FaWhatsapp,
 } from "react-icons/fa";
-
-const quickLinks = [
-    { name: "Home", path: "/" },
-    { name: "About Us", path: "/about" },
-    { name: "Our Fish", path: "/fish" },
-    { name: "Services", path: "/services" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Blog", path: "/blog" },
-    { name: "Contact Us", path: "/contact" },
-];
-
-const fishLinks = [
-    "Tilapia",
-    "Catfish",
-    "Guppy",
-    "Betta",
-    "Koi",
-];
 
 function Footer() {
     return (
         <footer className="footer">
 
-            {/* Main Footer */}
+            {/* MAIN FOOTER */}
             <div className="footer-main">
 
                 <div className="container footer-container">
 
-                    {/* Brand */}
+                    {/* COLUMN 1 - BRAND */}
                     <div className="footer-brand">
 
                         <Link to="/" className="footer-logo">
@@ -61,6 +43,7 @@ function Footer() {
                             quality you can trust.
                         </p>
 
+                        {/* SOCIAL MEDIA */}
                         <div className="footer-socials">
 
                             <a
@@ -75,17 +58,6 @@ function Footer() {
                             </a>
 
                             <a
-                                href="#"
-                                className="footer-social"
-                                aria-label="Instagram"
-                                data-label="Instagram"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <FaInstagram size={18} />
-                            </a>
-
-                            <a
                                 href="https://www.youtube.com/@PAL-AquaLife"
                                 className="footer-social"
                                 aria-label="YouTube"
@@ -97,7 +69,7 @@ function Footer() {
                             </a>
 
                             <a
-                                href="+94760769334"
+                                href="https://wa.me/94760769334"
                                 className="footer-social"
                                 aria-label="WhatsApp"
                                 data-label="WhatsApp"
@@ -112,55 +84,12 @@ function Footer() {
                     </div>
 
 
-                    {/* Quick Links */}
-                    <div className="footer-column">
-
-                        <h3>Quick Links</h3>
-
-                        <ul>
-                            {quickLinks.map((link) => (
-                                <li key={link.name}>
-
-                                    <Link to={link.path}>
-                                        <span>→</span>
-                                        {link.name}
-                                    </Link>
-
-                                </li>
-                            ))}
-                        </ul>
-
-                    </div>
-
-
-                    {/* Our Fish */}
-                    <div className="footer-column">
-
-                        <h3>Our Fish</h3>
-
-                        <ul>
-                            {fishLinks.map((fish) => (
-                                <li key={fish}>
-
-                                    <Link to="/fish">
-                                        <span>→</span>
-                                        {fish}
-                                    </Link>
-
-                                </li>
-                            ))}
-                        </ul>
-
-                    </div>
-
-
-                    {/* Contact */}
+                    {/* COLUMN 2 - CONTACT INFO */}
                     <div className="footer-column footer-contact">
 
                         <h3>Contact Info</h3>
 
-
-                        {/* Phone */}
+                        {/* PHONE */}
                         <div className="footer-contact-item">
 
                             <div className="footer-contact-icon">
@@ -168,19 +97,17 @@ function Footer() {
                             </div>
 
                             <div>
-
                                 <span>Call Us</span>
 
                                 <a href="tel:+94760769334">
-                                    +94 76 076 9334
+                                    +94 76 032 9334
                                 </a>
-
                             </div>
 
                         </div>
 
 
-                        {/* Email */}
+                        {/* EMAIL */}
                         <div className="footer-contact-item">
 
                             <div className="footer-contact-icon">
@@ -188,19 +115,24 @@ function Footer() {
                             </div>
 
                             <div>
-
                                 <span>Email Us</span>
 
                                 <a href="mailto:contact.palservice@gmail.com">
                                     contact.palservice@gmail.com
                                 </a>
-
                             </div>
 
                         </div>
 
+                    </div>
 
-                        {/* Location */}
+
+                    {/* COLUMN 3 - VISIT US */}
+                    <div className="footer-column footer-visit">
+
+                        <h3>Visit Us</h3>
+
+                        {/* GOOGLE MAPS */}
                         <div className="footer-contact-item">
 
                             <div className="footer-contact-icon">
@@ -208,19 +140,21 @@ function Footer() {
                             </div>
 
                             <div>
+                                <span>Our Location</span>
 
-                                <span>Visit Us</span>
-
-                                <a href="https://maps.app.goo.gl/ztNsXC4seWsqoeeF8">
+                                <a
+                                    href="https://maps.app.goo.gl/ztNsXC4seWsqoeeF8"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
                                     Negombo, Sri Lanka
                                 </a>
-
                             </div>
 
                         </div>
 
 
-                        {/* Working Hours */}
+                        {/* WORKING HOURS */}
                         <div className="footer-contact-item">
 
                             <div className="footer-contact-icon">
@@ -228,26 +162,15 @@ function Footer() {
                             </div>
 
                             <div>
-
                                 <span>Working Hours</span>
 
                                 <p>
                                     Mon - Sat : 8:00 AM - 6:00 PM
                                 </p>
-
                             </div>
 
                         </div>
 
-                        <a
-                            href="https://maps.app.goo.gl/ztNsXC4seWsqoeeF8"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="footer-map"
-                        >
-                            <MapPin size={18} />
-                            <span>View on Google Maps</span>
-                        </a>
 
                     </div>
 
@@ -256,7 +179,7 @@ function Footer() {
             </div>
 
 
-            {/* Bottom Bar */}
+            {/* BOTTOM BAR */}
             <div className="footer-bottom">
 
                 <div className="container footer-bottom-container">
@@ -264,8 +187,6 @@ function Footer() {
                     <p>
                         © 2026 PAL Fish Farm. All Rights Reserved.
                     </p>
-
-
 
                 </div>
 
