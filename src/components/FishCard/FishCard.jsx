@@ -32,9 +32,7 @@ function FishCard({ fish }) {
 
             <div className="fish-info">
 
-                <span className="fish-category">
-                    {fish.category}
-                </span>
+
 
                 <h3 className="fish-name">
                     {fish.name}
