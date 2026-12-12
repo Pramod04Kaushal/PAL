@@ -50,6 +50,35 @@ function Hero() {
 
                 </div>
 
+                <button
+                    className="hero-scroll"
+                    onClick={() => {
+                        document.getElementById("fish-collection")?.scrollIntoView({
+                            behavior: "smooth"
+                        });
+                    }}
+                    aria-label="Scroll down to explore our fish"
+                >
+                    <span className="hero-scroll-text">SCROLL TO EXPLORE</span>
+
+                    <span className="hero-scroll-icon">
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                        </svg>
+                    </span>
+                </button>
+
             </Container>
 
         </section>
