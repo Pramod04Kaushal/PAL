@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import "./Navbar.css";
+
 import Logo from "../../ui/Logo/Logo";
 import ThemeToggle from "../../ui/ThemeToggle/ThemeToggle";
 
@@ -8,6 +9,35 @@ function Navbar() {
 
     const [activeSection, setActiveSection] = useState("home");
     const [menuOpen, setMenuOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+
+    /* ==========================================
+       SCROLL DETECTION
+    ========================================== */
+
+    useEffect(() => {
+
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 20);
+        };
+
+        window.addEventListener("scroll", handleScroll, {
+            passive: true,
+        });
+
+        handleScroll();
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+
+    }, []);
+
+
+    /* ==========================================
+       ACTIVE SECTION DETECTION
+    ========================================== */
 
     useEffect(() => {
 
@@ -43,6 +73,11 @@ function Navbar() {
 
     }, []);
 
+
+    /* ==========================================
+       CONTACT NAVIGATION
+    ========================================== */
+
     const handleContactClick = (e) => {
 
         e.preventDefault();
@@ -69,14 +104,27 @@ function Navbar() {
 
     };
 
+
+    /* ==========================================
+       RENDER
+    ========================================== */
+
     return (
-        <header className="navbar">
+
+        <header
+            className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}
+        >
 
             <div className="container navbar-container">
+
+                {/* LOGO */}
 
                 <div className="navbar-logo">
                     <Logo />
                 </div>
+
+
+                {/* NAVIGATION */}
 
                 <nav className={`navbar-links ${menuOpen ? "open" : ""}`}>
 
@@ -87,6 +135,7 @@ function Navbar() {
                     >
                         Home
                     </a>
+
                     <a
                         href="#fish"
                         className={activeSection === "fish" ? "active" : ""}
@@ -94,6 +143,7 @@ function Navbar() {
                     >
                         Our Fish
                     </a>
+
                     <a
                         href="#about"
                         className={activeSection === "about" ? "active" : ""}
@@ -101,7 +151,6 @@ function Navbar() {
                     >
                         About Us
                     </a>
-
 
                     <a
                         href="#contact"
@@ -112,6 +161,9 @@ function Navbar() {
                     </a>
 
                 </nav>
+
+
+                {/* RIGHT SIDE */}
 
                 <div className="navbar-right">
 
@@ -133,6 +185,7 @@ function Navbar() {
             </div>
 
         </header>
+
     );
 }
 

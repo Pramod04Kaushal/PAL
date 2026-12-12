@@ -252,6 +252,7 @@
     gap: 20px;
 
     margin-top: 19px;
+
 }
 
 .about-social-link {
@@ -270,7 +271,7 @@
 
     border-radius: var(--radius-pill);
 
-    background: var(--bg-card);
+    background: transparent;
 
     color: var(--text);
 
@@ -313,12 +314,64 @@
     font-weight: 700;
 }
 
+/* LIGHT THEME */
+body.theme-light .about-social-link {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(0, 0, 0, .08);
+}
+
+/* DARK THEME */
+body.theme-dark .about-social-link {
+    background: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .12);
+}
+
+
+
 .about-social-link>svg:last-child {
     color: var(--text-secondary);
 
     opacity: .6;
 
     transition: transform .3s ease;
+}
+
+
+/* ==========================================
+   SOCIAL BRAND HOVER EFFECTS
+========================================== */
+
+/* YouTube */
+.about-social-link.youtube:hover {
+    background: #FF0000;
+    border-color: #FF0000;
+    color: #FFFFFF;
+
+    box-shadow: 0 5px 18px rgba(255, 0, 0, .2);
+}
+
+.about-social-link.youtube:hover>svg:first-child {
+    color: #FFFFFF;
+}
+
+/* Facebook */
+.about-social-link.facebook:hover {
+    background: #1877F2;
+    border-color: #1877F2;
+    color: #FFFFFF;
+
+    box-shadow: 0 5px 18px rgba(24, 119, 242, .2);
+}
+
+.about-social-link.facebook:hover .facebook-mark {
+    background: #FFFFFF;
+    color: #1877F2;
+}
+
+/* Arrow icons */
+.about-social-link:hover>svg:last-child {
+    color: #FFFFFF;
+    opacity: 1;
 }
 
 

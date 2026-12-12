@@ -40,9 +40,7 @@ function FishVarietyCard({ variety }) {
 
             <div className="fish-variety-info">
 
-                <span className="fish-variety-label">
-                    FISH VARIETY
-                </span>
+
 
                 <h3 className="fish-variety-name">
                     {variety.name}

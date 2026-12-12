@@ -129,6 +129,7 @@
 
     gap: var(--space-4);
 
+
 }
 
 /* ==========================================================
@@ -153,9 +154,7 @@
 
     border-radius: var(--radius-md);
 
-    background: color-mix(in srgb,
-            var(--bg-card) 75%,
-            transparent);
+    background: transparent;
 
     color: var(--text);
 
@@ -354,5 +353,38 @@ body.theme-dark .navbar {
     box-shadow:
         0 4px 25px rgba(0, 0, 0, 0.12),
         0 1px 0 rgba(0, 184, 217, 0.04);
+
+}
+
+
+
+/* ==========================================================
+   NAVBAR - SCROLL BACKGROUND BLUR
+========================================================== */
+
+.navbar {
+    transition:
+        background .3s ease,
+        backdrop-filter .3s ease,
+        -webkit-backdrop-filter .3s ease,
+        box-shadow .3s ease;
+}
+
+
+/* ==========================================================
+   SCROLL BLUR - NO SOLID BACKGROUND
+========================================================== */
+
+body.theme-dark .navbar.navbar-scrolled,
+body.theme-light .navbar.navbar-scrolled {
+
+    background: transparent;
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    border-bottom: none;
+
+    box-shadow: none;
 
 }
