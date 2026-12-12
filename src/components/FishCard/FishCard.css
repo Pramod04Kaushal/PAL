@@ -5,26 +5,23 @@
 .fish-card {
     position: relative;
 
-    display: flex;
-    flex-direction: column;
-
-    background: transparent;
-
-    border: 1px solid var(--border);
-    border-radius: 24px;
+    width: 100%;
+    aspect-ratio: 4 / 5;
 
     overflow: hidden;
 
-    transition:
-        transform .35s ease,
-        border-color .35s ease,
-        box-shadow .35s ease;
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: none;
+
+    transition: border-color .35s ease;
 }
 
 .fish-card:hover {
-    transform: translateY(-7px);
-
-
+    border-color: var(--primary);
 }
 
 
@@ -33,29 +30,51 @@
 ========================================== */
 
 .fish-image {
-    position: relative;
+    position: absolute;
+    inset: 0;
 
-    width: 100%;
-    aspect-ratio: 4 / 3;
-
-    overflow: hidden;
-
-    background: var(--bg-secondary);
-}
-
-.fish-image img {
     width: 100%;
     height: 100%;
 
+    overflow: hidden;
+}
+
+.fish-image img {
     display: block;
+
+    width: 100%;
+    height: 100%;
 
     object-fit: cover;
 
-    transition: transform .5s ease;
+    transition: transform .6s ease;
 }
 
 .fish-card:hover .fish-image img {
-    transform: scale(1.05);
+    transform: scale(1.06);
+}
+
+
+/* ==========================================
+   IMAGE OVERLAY
+========================================== */
+
+.fish-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 22px;
+
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, .85) 0%,
+            rgba(0, 0, 0, .50) 28%,
+            rgba(0, 0, 0, .12) 55%,
+            transparent 75%);
 }
 
 
@@ -69,7 +88,7 @@
     top: 16px;
     right: 16px;
 
-    z-index: 5;
+    z-index: 4;
 
     display: inline-flex;
     align-items: center;
@@ -116,46 +135,26 @@
 ========================================== */
 
 .fish-info {
-    display: flex;
-    flex-direction: column;
+    position: relative;
+    z-index: 3;
 
-    flex: 1;
-
-    padding: var(--space-6);
+    width: 100%;
 }
 
 
 /* ==========================================
-   CATEGORY
+   FISH TITLE ROW
 ========================================== */
 
-.fish-category {
-    display: inline-flex;
+.fish-title-row {
+    display: flex;
+
     align-items: center;
+    justify-content: space-between;
 
-    width: fit-content;
+    gap: 12px;
 
-    padding: 8px 15px;
-
-    margin-bottom: var(--space-4);
-
-    background: rgba(0, 139, 181, .12);
-
-    color: var(--primary);
-
-    border-radius: 999px;
-
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-
-    transition:
-        background .3s ease,
-        color .3s ease;
-}
-
-.fish-card:hover .fish-category {
-
-    color: #ffffff;
+    width: 100%;
 }
 
 
@@ -164,74 +163,63 @@
 ========================================== */
 
 .fish-name {
-    margin: 0 0 12px;
-
-    color: var(--text);
-
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-semibold);
-
-    line-height: var(--lh-tight);
-}
-
-
-/* ==========================================
-   DESCRIPTION
-========================================== */
-
-.fish-description {
     margin: 0;
 
-    color: var(--text-secondary);
+    color: #ffffff !important;
 
-    font-size: var(--fs-sm);
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 700;
 
-    line-height: 1.7;
+    line-height: 1.25;
 }
 
 
 /* ==========================================
-   VIEW DETAILS
+   CIRCULAR ARROW BUTTON
 ========================================== */
 
-.fish-button {
-    display: inline-flex;
+.fish-arrow-button {
+    display: flex;
+
     align-items: center;
+    justify-content: center;
 
-    width: fit-content;
+    width: 40px;
+    height: 40px;
 
-    gap: 8px;
+    flex-shrink: 0;
 
-    margin-top: auto;
-    padding-top: var(--space-5);
+    color: #ffffff;
 
-    background: none;
-    border: none;
+    background: rgba(255, 255, 255, .16);
 
-    color: var(--primary);
-
-    font-size: var(--fs-md);
-    font-weight: var(--fw-semibold);
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 50%;
 
     text-decoration: none;
 
-    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
     transition:
-        color .3s ease,
-        gap .3s ease;
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
 }
 
-.fish-button:hover {
-    color: var(--primary-hover);
-    gap: 13px;
-}
+.fish-arrow-button svg {
+    width: 19px;
+    height: 19px;
 
-.fish-arrow {
     transition: transform .3s ease;
 }
 
-.fish-card:hover .fish-arrow {
+.fish-arrow-button:hover {
+    color: #ffffff;
+
+    background: var(--primary);
+    border-color: var(--primary);
+
     transform: translateX(3px);
 }
 
@@ -240,22 +228,58 @@
    RESPONSIVE
 ========================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
 
-    .fish-info {
-        padding: var(--space-5);
+    .fish-card {
+        aspect-ratio: 4 / 5;
+    }
+
+    .fish-overlay {
+        padding: 18px;
     }
 
     .fish-name {
-        font-size: var(--fs-lg);
+        font-size: 20px;
     }
 
 }
 
-@media (max-width: 600px) {
 
-    .fish-info {
-        padding: var(--space-4);
+@media (max-width: 800px) {
+
+    .fish-overlay {
+        padding: 16px;
+    }
+
+    .fish-name {
+        font-size: 18px;
+    }
+
+    .fish-arrow-button {
+        width: 36px;
+        height: 36px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .fish-card {
+        aspect-ratio: 1 / 1.1;
+    }
+
+    .fish-overlay {
+        padding: 15px;
+    }
+
+    .fish-name {
+        font-size: 18px;
+    }
+
+    .fish-arrow-button {
+        width: 34px;
+        height: 34px;
     }
 
     .fish-status {
@@ -265,8 +289,20 @@
         padding: 7px 10px;
     }
 
-    .fish-name {
-        font-size: var(--fs-lg);
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fish-card,
+    .fish-image img,
+    .fish-arrow-button,
+    .fish-arrow-button svg {
+        transition: none !important;
     }
 
 }
