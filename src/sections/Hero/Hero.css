@@ -639,3 +639,65 @@ body.theme-dark .hero-image-img {
         animation: none;
     }
 }
+
+/* ==========================================================
+   FINAL MOBILE SPACING REFINEMENTS
+   Desktop layout and theme styling remain unchanged.
+========================================================== */
+
+@media (max-width: 800px) {
+
+    .hero {
+        padding-top: 18px;
+        padding-bottom: 12px;
+    }
+
+    .hero-overview {
+        margin-top: 14px;
+    }
+
+    .hero-image {
+        height: clamp(235px, 62vw, 340px);
+        margin-top: 2px;
+        align-items: flex-start;
+    }
+
+    .hero-image-img {
+        object-position: center top;
+        transform: translateY(-12px) scale(1.02);
+    }
+
+    .hero .hero-image:hover .hero-image-img {
+        transform: translateY(-12px) scale(1.02);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .hero {
+        padding-top: 14px;
+        padding-bottom: 8px;
+    }
+
+    .hero-overview {
+        margin-top: 12px;
+    }
+
+    .hero-overview p {
+        margin-top: 8px;
+    }
+
+    .hero-image {
+        height: clamp(225px, 66vw, 290px);
+        margin-top: 0;
+    }
+
+    .hero-image-img {
+        max-width: 100%;
+        transform: translateY(-10px) scale(1.03);
+    }
+
+    .hero .hero-image:hover .hero-image-img {
+        transform: translateY(-10px) scale(1.03);
+    }
+}
