@@ -154,7 +154,7 @@
 }
 
 .fish-card:hover .fish-category {
-    background: var(--primary);
+
     color: #ffffff;
 }
 
