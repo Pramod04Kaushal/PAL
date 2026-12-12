@@ -14,6 +14,11 @@ import Container from "../../components/ui/Container/Container";
 function FishVarieties() {
     const { slug } = useParams();
 
+    // Scroll to the top whenever a fish category page opens
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [slug]);
+
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
 
