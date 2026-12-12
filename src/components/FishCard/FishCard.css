@@ -1,33 +1,36 @@
-/* ==========================================
+/* ==========================================================
    FISH CARD
-========================================== */
+========================================================== */
 
 .fish-card {
     position: relative;
 
+    display: block;
+
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 0.92 / 1;
 
     overflow: hidden;
 
-    background: var(--bg-secondary);
+    background: #000;
 
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: var(--radius-xl);
 
-    box-shadow: none;
+    text-decoration: none;
 
-    transition: border-color .35s ease;
+    isolation: isolate;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
 }
 
-.fish-card:hover {
-    border-color: var(--primary);
-}
 
-
-/* ==========================================
-   IMAGE
-========================================== */
+/* ==========================================================
+   IMAGE CONTAINER
+========================================================== */
 
 .fish-image {
     position: absolute;
@@ -37,6 +40,8 @@
     height: 100%;
 
     overflow: hidden;
+
+    background: #000;
 }
 
 .fish-image img {
@@ -46,105 +51,47 @@
     height: 100%;
 
     object-fit: cover;
+    object-position: center;
 
-    transition: transform .6s ease;
+    transition:
+        transform .65s cubic-bezier(.2, .7, .3, 1),
+        filter .4s ease;
 }
 
-.fish-card:hover .fish-image img {
-    transform: scale(1.06);
-}
 
-
-/* ==========================================
+/* ==========================================================
    IMAGE OVERLAY
-========================================== */
+========================================================== */
 
 .fish-overlay {
     position: absolute;
     inset: 0;
 
-    z-index: 2;
+    z-index: 1;
 
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
 
-    padding: 22px;
+    padding: 24px;
 
     background: linear-gradient(to top,
-            rgba(0, 0, 0, .85) 0%,
-            rgba(0, 0, 0, .50) 28%,
-            rgba(0, 0, 0, .12) 55%,
-            transparent 75%);
+            rgba(0, 0, 0, .72) 0%,
+            rgba(0, 0, 0, .25) 20%,
+            transparent 55%);
+
+    transition: background .35s ease;
 }
 
 
-/* ==========================================
-   AVAILABILITY STATUS
-========================================== */
-
-.fish-status {
-    position: absolute;
-
-    top: 16px;
-    right: 16px;
-
-    z-index: 4;
-
-    display: inline-flex;
-    align-items: center;
-
-    gap: 7px;
-
-    padding: 8px 12px;
-
-    border-radius: 999px;
-
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-
-    line-height: 1;
-
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.fish-status.available {
-    background: rgba(22, 163, 74, .94);
-    color: #ffffff;
-}
-
-.fish-status.unavailable {
-    background: rgba(220, 38, 38, .94);
-    color: #ffffff;
-}
-
-.fish-status-dot {
-    width: 7px;
-    height: 7px;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background: currentColor;
-}
-
-
-/* ==========================================
-   CARD INFORMATION
-========================================== */
+/* ==========================================================
+   FISH INFORMATION
+========================================================== */
 
 .fish-info {
-    position: relative;
-    z-index: 3;
-
     width: 100%;
+    padding: 0;
 }
-
-
-/* ==========================================
-   FISH TITLE ROW
-========================================== */
 
 .fish-title-row {
     display: flex;
@@ -158,84 +105,187 @@
 }
 
 
-/* ==========================================
+/* ==========================================================
    FISH NAME
-========================================== */
+========================================================== */
 
 .fish-name {
     margin: 0;
 
-    color: #ffffff !important;
+    color: #FFFFFF;
 
-    font-size: clamp(19px, 1.8vw, 24px);
-    font-weight: 700;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
 
-    line-height: 1.25;
+    line-height: 1.2;
+
+    letter-spacing: -.02em;
 }
 
 
-/* ==========================================
-   CIRCULAR ARROW BUTTON
-========================================== */
+/* ==========================================================
+   ARROW BUTTON
+========================================================== */
 
 .fish-arrow-button {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
 
     flex-shrink: 0;
 
-    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
 
     background: rgba(255, 255, 255, .16);
 
-    border: 1px solid rgba(255, 255, 255, .4);
-    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .35);
 
-    text-decoration: none;
+    color: #FFFFFF;
 
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
     transition:
         background .3s ease,
-        border-color .3s ease,
-        transform .3s ease;
-}
-
-.fish-arrow-button svg {
-    width: 19px;
-    height: 19px;
-
-    transition: transform .3s ease;
-}
-
-.fish-arrow-button:hover {
-    color: #ffffff;
-
-    background: var(--primary);
-    border-color: var(--primary);
-
-    transform: translateX(3px);
+        color .3s ease,
+        transform .3s ease,
+        border-color .3s ease;
 }
 
 
-/* ==========================================
-   RESPONSIVE
-========================================== */
+/* ==========================================================
+   HOVER EFFECTS
+========================================================== */
 
-@media (max-width: 1100px) {
+@media (hover: hover) {
+
+    .fish-card:hover {
+        transform: translateY(-7px);
+
+        border-color: var(--primary);
+
+        box-shadow:
+            0 20px 45px rgba(0, 0, 0, .15);
+    }
+
+    .fish-card:hover .fish-image img {
+        transform: scale(1.06);
+        filter: saturate(1.1);
+    }
+
+    .fish-card:hover .fish-arrow-button {
+        background: var(--primary);
+        border-color: var(--primary);
+
+        color: #FFFFFF;
+
+        transform: translateX(3px);
+    }
+
+}
+
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (max-width: 1000px) {
 
     .fish-card {
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 0.95 / 1;
     }
 
     .fish-overlay {
-        padding: 18px;
+        padding: 20px;
+    }
+
+    .fish-name {
+        font-size: var(--fs-lg);
+    }
+
+}
+
+
+
+/* ==========================================
+   MOBILE - 2 COLUMN GRID
+========================================== */
+
+@media (max-width: 700px) {
+
+    .fish {
+        padding: 38px 0 45px;
+    }
+
+    .fish .section-header {
+        margin-bottom: 30px;
+    }
+
+    .fish .section-title {
+        font-size: clamp(27px, 7vw, 32px);
+    }
+
+    .fish .section-description {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .fish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE CARD ADJUSTMENTS
+========================================== */
+
+@media (max-width: 500px) {
+
+    .fish-card {
+        aspect-ratio: 0.78 / 1;
+        border-radius: 16px;
+    }
+
+    .fish-overlay {
+        padding: 12px;
+    }
+
+    .fish-name {
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    .fish-arrow-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .fish-arrow-button svg {
+        width: 15px;
+        height: 15px;
+    }
+
+}
+
+
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width: 500px) {
+
+    .fish-card {
+        aspect-ratio: 0.92 / 1;
+    }
+
+    .fish-overlay {
+        padding: 22px;
     }
 
     .fish-name {
@@ -245,63 +295,16 @@
 }
 
 
-@media (max-width: 800px) {
-
-    .fish-overlay {
-        padding: 16px;
-    }
-
-    .fish-name {
-        font-size: 18px;
-    }
-
-    .fish-arrow-button {
-        width: 36px;
-        height: 36px;
-    }
-
-}
-
-
-@media (max-width: 500px) {
-
-    .fish-card {
-        aspect-ratio: 1 / 1.1;
-    }
-
-    .fish-overlay {
-        padding: 15px;
-    }
-
-    .fish-name {
-        font-size: 18px;
-    }
-
-    .fish-arrow-button {
-        width: 34px;
-        height: 34px;
-    }
-
-    .fish-status {
-        top: 12px;
-        right: 12px;
-
-        padding: 7px 10px;
-    }
-
-}
-
-
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
     .fish-card,
     .fish-image img,
-    .fish-arrow-button,
-    .fish-arrow-button svg {
+    .fish-overlay,
+    .fish-arrow-button {
         transition: none !important;
     }
 
