@@ -22,32 +22,34 @@ function FishVarietyCard({ variety }) {
         <article className="fish-variety-card">
 
             <div className="fish-variety-image">
+
                 <img
                     src={variety.image}
                     alt={variety.name}
                     loading="lazy"
                 />
-            </div>
 
-            <div className="fish-variety-info">
+                <div className="fish-variety-overlay">
 
-                <div className="fish-variety-title-row">
+                    <div className="fish-variety-title-row">
 
-                    <h3 className="fish-variety-name">
-                        {variety.name}
-                    </h3>
+                        <h3 className="fish-variety-name">
+                            {variety.name}
+                        </h3>
 
-                    {variety.youtubeUrl && (
-                        <a
-                            href={variety.youtubeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="fish-variety-video-link"
-                            aria-label={`Watch ${variety.name} video on YouTube`}
-                        >
-                            <YoutubeIcon />
-                        </a>
-                    )}
+                        {variety.youtubeUrl && (
+                            <a
+                                href={variety.youtubeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="fish-variety-video-link"
+                                aria-label={`Watch ${variety.name} video on YouTube`}
+                            >
+                                <YoutubeIcon />
+                            </a>
+                        )}
+
+                    </div>
 
                 </div>
 

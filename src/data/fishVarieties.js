@@ -86,6 +86,13 @@ const fishVarieties = {
             status: "Available",
             youtubeUrl: "https://youtu.be/DLYA1TZTM4k?si=fuc9gUfnL9N0O1Qi"
         },
+
+        {
+            id: 8,
+            name: "Pink Tuxedo Guppy",
+            status: "Available",
+            youtubeUrl: "https://youtu.be/DLYA1TZTM4k?si=lX-hXpHdPtx-PRE0"
+        },
     ],
 
     koi: [
