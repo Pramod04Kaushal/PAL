@@ -59,6 +59,28 @@
 
 }
 
+
+/* ==========================================================
+   LOGO HOVER
+========================================================== */
+
+.navbar-logo img {
+
+    transition:
+        transform .35s ease,
+        opacity .35s ease;
+
+}
+
+.navbar-logo:hover img {
+
+    transform: scale(1.08);
+
+    opacity: .85;
+
+}
+
+
 .navbar-links {
 
     display: flex;
@@ -67,6 +89,11 @@
     gap: var(--space-8);
 
 }
+
+
+/* ==========================================================
+   NAVIGATION LINKS – PREMIUM HOVER
+========================================================== */
 
 .navbar-links a {
 
@@ -79,25 +106,13 @@
 
     text-decoration: none;
 
-    transition:
-        color var(--transition),
-        opacity var(--transition);
+    transition: color .3s ease;
 
 }
 
-.navbar-links a:hover {
+/* Animated underline */
 
-    color: var(--primary);
-
-}
-
-.navbar-links a.active {
-
-    color: var(--primary);
-
-}
-
-.navbar-links a.active::after {
+.navbar-links a::after {
 
     content: "";
 
@@ -113,9 +128,46 @@
 
     background: var(--primary);
 
-    box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 45%, transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+
+    transition: transform .35s ease;
 
 }
+
+/* Hover */
+
+.navbar-links a:hover {
+
+    color: var(--primary);
+
+}
+
+.navbar-links a:hover::after {
+
+    transform: scaleX(1);
+
+}
+
+/* Active */
+
+.navbar-links a.active {
+
+    color: var(--primary);
+
+}
+
+.navbar-links a.active::after {
+
+    transform: scaleX(1);
+
+    box-shadow:
+        0 0 10px color-mix(in srgb, var(--primary) 35%, transparent);
+
+}
+
+
+
 
 /* ==========================================================
    NAVBAR RIGHT
@@ -136,6 +188,7 @@
    MOBILE MENU BUTTON
 ========================================================== */
 
+
 .navbar-menu-button {
 
     display: none;
@@ -145,22 +198,21 @@
 
     align-items: center;
     justify-content: center;
-
     flex-direction: column;
 
     gap: 5px;
 
     border: 1px solid var(--border);
-
     border-radius: var(--radius-md);
 
     background: transparent;
-
     color: var(--text);
 
     transition:
-        background var(--transition),
-        border-color var(--transition);
+        background .3s ease,
+        border-color .3s ease,
+        color .3s ease,
+        transform .3s ease;
 
 }
 
@@ -172,7 +224,55 @@
             var(--primary) 10%,
             var(--bg-card));
 
+    color: var(--primary);
+
+    transform: translateY(-2px);
+
 }
+
+.navbar-menu-button:active {
+
+    transform: scale(.95);
+
+}
+
+.navbar-menu-button span {
+
+    width: 20px;
+    height: 2px;
+
+    border-radius: var(--radius-pill);
+
+    background: currentColor;
+
+    transition:
+        transform .35s cubic-bezier(.4, 0, .2, 1),
+        opacity .25s ease,
+        background .3s ease;
+
+}
+
+
+.navbar-menu-button:hover {
+
+    border-color: var(--primary);
+
+    background: color-mix(in srgb,
+            var(--primary) 10%,
+            var(--bg-card));
+
+    color: var(--primary);
+
+    transform: translateY(-2px);
+
+}
+
+.navbar-menu-button:active {
+
+    transform: scale(.95);
+
+}
+
 
 .navbar-menu-button span {
 
@@ -188,6 +288,42 @@
         opacity var(--transition);
 
 }
+
+
+.navbar-menu-button span {
+
+    transition:
+        transform .35s cubic-bezier(.4, 0, .2, 1),
+        opacity .25s ease,
+        background .3s ease;
+
+}
+
+.navbar-menu-button:hover span {
+
+    background: var(--primary);
+
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY – REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar,
+    .navbar *,
+    .navbar *::before,
+    .navbar *::after {
+
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+
+    }
+
+}
+
 
 /* ==========================================================
    TABLET
