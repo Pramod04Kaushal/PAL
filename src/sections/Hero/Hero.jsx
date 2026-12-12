@@ -1,5 +1,5 @@
+
 import Container from "../../components/ui/Container/Container";
-import Button from "../../components/ui/Button/Button";
 import heroImage from "../../assets/images/Hero/bettafish7.png";
 
 import "./Hero.css";
@@ -14,40 +14,38 @@ function Hero() {
 
                     <div className="hero-text">
 
-                        <span className="hero-badge">
-                            PAL | Pramod Aqua Life
+                        <span className="hero-eyebrow">
+                            EXPERIENCE
                         </span>
 
-                        <h1>
-                            Quality Fish
-                            <br />
-                            Raised with Care
+                        <h1 className="hero-heading">
+                            PRAMOD
+
+                            <span className="hero-heading-bottom">
+                                <span className="hero-aqua">AQUA</span>
+                                <span className="hero-life">LIFE</span>
+                            </span>
                         </h1>
+                        <div className="hero-overview">
 
-                        <p>
-                            Explore our collection of healthy Guppy, Betta, Molly and aquarium fish, carefully bred and raised at PAL Fish Farm in Sri Lanka.
-                        </p>
+                            <h2>Discover</h2>
 
-                        <div className="hero-buttons">
-
-                            <Button variant="primary">
-                                Explore Fish
-                            </Button>
-
-                            <Button variant="secondary">
-                                Contact Us
-                            </Button>
+                            <p>
+                                Discover the Beauty of Ornamental Fish
+                            </p>
 
                         </div>
 
                     </div>
 
                     <div className="hero-image">
+
                         <img
                             src={heroImage}
-                            alt="PAL Fish Farm facilities"
+                            alt="Beautiful ornamental Betta fish"
                             className="hero-image-img"
                         />
+
                     </div>
 
                 </div>

@@ -1,257 +1,402 @@
+/* ==========================================================
+   HERO SECTION
+========================================================== */
+
 .hero {
+    position: relative;
 
-    padding-top: var(--space-10);
-    padding-bottom: var(--space-13);
+    height: calc(100vh - var(--header-height));
+    height: calc(100svh - var(--header-height));
 
-}
-
-.hero-content {
+    min-height: 580px;
 
     display: flex;
+    align-items: center;
+
+    padding: 35px 0;
+
+    box-sizing: border-box;
+
+    background: transparent;
+    color: var(--text);
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* ==========================================================
+   BACKGROUND ATMOSPHERE
+========================================================== */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 750px;
+    height: 750px;
+
+    top: 50%;
+    right: -100px;
+
+    transform: translateY(-50%);
+
+    background: radial-gradient(circle,
+            rgba(0, 174, 230, .14) 0%,
+            rgba(0, 174, 230, .05) 45%,
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================================
+   HERO CONTENT
+========================================================== */
+
+.hero-content {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1.05fr .95fr;
 
     align-items: center;
 
-    justify-content: space-between;
+    gap: 0;
 
-    gap: var(--space-12);
+    width: 100%;
+    height: 100%;
 
-}
-
-.hero-text {
-
-    flex: 1;
-
-}
-
-.hero-badge {
-
-    display: inline-block;
-
-    padding: var(--space-2) var(--space-5);
-
-    border-radius: var(--radius-pill);
-
-    background: var(--primary);
-
-    color: #fff;
-
-    font-size: var(--fs-sm);
-
-    font-weight: var(--fw-medium);
-
-    margin-bottom: var(--space-5);
-
+    min-height: 0;
 }
 
 
 /* ==========================================================
-   HERO BADGE – HOVER
+   HERO TEXT
 ========================================================== */
 
-.hero-badge {
+.hero-text {
+    position: relative;
+    z-index: 2;
 
-    transition:
-        transform .3s ease,
-        background .3s ease,
-        box-shadow .3s ease;
+    min-width: 0;
 
-}
+    transform: translateY(-5px);
 
-.hero-badge:hover {
-
-    transform: translateY(-3px);
-
-    background: var(--primary-hover);
-
-    box-shadow:
-        0 8px 20px rgba(0, 139, 181, .18);
-
-}
-
-
-.hero h1 {
-
-    font-size: var(--fs-6xl);
-
-    line-height: var(--lh-tight);
-
-    font-weight: var(--fw-bold);
-
-    margin-bottom: var(--space-6);
-
-}
-
-.hero p {
-
-    max-width: 600px;
-
-    color: var(--text-secondary);
-
-    margin-bottom: var(--space-8);
-
-    line-height: var(--lh-loose);
-
-}
-
-.hero-buttons {
-
-    display: flex;
-
-    gap: var(--space-4);
-
+    animation: heroTextReveal .8s ease both;
 }
 
 
 /* ==========================================================
-   HERO IMAGE – PREMIUM INTERACTION
+   EYEBROW
+========================================================== */
+
+.hero-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: #ff684f;
+
+    font-size: clamp(21px, 2.2vw, 30px);
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================================
+   MAIN HEADING
+========================================================== */
+
+.hero h1 {
+    position: relative;
+
+    width: max-content;
+    max-width: 115%;
+
+    margin: 0 0 42px;
+
+    color: var(--text);
+
+    font-size: clamp(64px, 6.8vw, 100px);
+
+    font-weight: 900;
+    line-height: .96;
+
+    letter-spacing: -4px;
+
+    text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   HERO HEADING
+========================================================== */
+
+.hero h1.hero-heading {
+    position: relative;
+
+    width: max-content;
+    max-width: 100%;
+
+    margin: 0 0 55px;
+
+    color: var(--text);
+
+    font-size: clamp(64px, 6.8vw, 100px);
+
+    font-weight: 900;
+    line-height: .95;
+
+    letter-spacing: -4px;
+
+    text-transform: uppercase;
+}
+
+/* AQUA + LIFE ROW */
+
+.hero-heading-bottom {
+    display: flex;
+    align-items: flex-start;
+
+    white-space: nowrap;
+
+    margin-top: 8px;
+}
+
+/* AQUA */
+
+.hero h1 .hero-aqua {
+    display: inline-block;
+
+    color: var(--primary);
+
+    font-size: 1em;
+    line-height: .95;
+}
+
+/* LIFE */
+
+.hero h1 .hero-life {
+    display: inline-block;
+
+    position: relative;
+
+    color: var(--primary);
+
+    font-size: 1.45em;
+    line-height: .78;
+
+    letter-spacing: -0.039em;
+
+    margin-left: 8px;
+    margin-top: -0.27em;
+    transform: translateY(42px);
+}
+
+/* ==========================================================
+   OVERVIEW
+========================================================== */
+
+.hero-overview {
+    max-width: 390px;
+
+    margin-top: 22px;
+}
+
+.hero-overview h2 {
+    display: inline-block;
+
+    position: relative;
+
+    margin-bottom: 12px;
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.hero-overview h2::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -6px;
+
+    width: 35px;
+    height: 3px;
+
+    background: #ff684f;
+
+    border-radius: 5px;
+}
+
+.hero-overview p {
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin-top: 10px;
+}
+
+
+/* ==========================================================
+   HERO IMAGE CONTAINER
 ========================================================== */
 
 .hero-image {
-
-    flex: 1;
+    position: relative;
 
     display: flex;
+
     justify-content: center;
     align-items: center;
 
-    min-height: 500px;
+    width: 100%;
+    height: min(74vh, 650px);
 
-    position: relative;
-    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
 
-    border-radius: var(--radius-xl);
+    margin-left: -65px;
 
-    background:
-        radial-gradient(circle at center,
-            rgba(0, 120, 255, 0.18) 0%,
-            rgba(0, 60, 120, 0.08) 45%,
-            transparent 75%);
+    overflow: visible;
 
-    border: none;
-
-    transition:
-        background .5s ease,
-        transform .4s ease;
-
+    animation: heroImageReveal 1s ease both;
 }
 
-/* Fish image */
+
+/* ==========================================================
+   HERO FISH IMAGE
+========================================================== */
 
 .hero-image-img {
-
     display: block;
 
     width: 100%;
     height: 100%;
 
-    object-fit: cover;
+    max-width: 720px;
+    max-height: 100%;
 
-    border-radius: inherit;
+    object-fit: contain;
+    object-position: center;
 
-    transform: scale(1);
+    filter:
+        drop-shadow(0 25px 35px rgba(0, 70, 120, .14)) saturate(1.1);
+
+    transform: scale(1.04);
 
     transition:
         transform .7s cubic-bezier(.2, .7, .3, 1),
         filter .5s ease;
-
 }
 
-/* Hover effect */
-
-.hero-image:hover .hero-image-img {
-
-    transform: scale(1.055);
-
-    filter: saturate(1.08);
-
-}
-
-/* Aquatic glow */
-
-.hero-image:hover {
-
-    background:
-        radial-gradient(circle at center,
-            rgba(0, 120, 255, 0.24) 0%,
-            rgba(0, 60, 120, 0.11) 45%,
-            transparent 75%);
-
-}
 
 /* ==========================================================
-   HERO IMAGE – ENTRANCE ANIMATION
+   IMAGE HOVER
 ========================================================== */
+
+@media (hover: hover) {
+
+    .hero-image:hover .hero-image-img {
+
+        transform: scale(1.08) translateY(-4px);
+
+        filter:
+            drop-shadow(0 30px 40px rgba(0, 70, 120, .20)) saturate(1.16);
+
+    }
+
+}
+
+
+/* ==========================================================
+   ANIMATIONS
+========================================================== */
+
+@keyframes heroTextReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+
+}
 
 @keyframes heroImageReveal {
 
     from {
-
         opacity: 0;
-
-        transform: translateY(20px) scale(.97);
-
+        transform: translateY(25px) scale(.94);
     }
 
     to {
-
         opacity: 1;
-
         transform: translateY(0) scale(1);
-
     }
 
 }
-
-.hero-image {
-
-    animation: heroImageReveal .8s ease both;
-
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-
-    .hero-image,
-    .hero-image-img,
-    .hero-badge {
-
-        animation: none !important;
-        transition: none !important;
-
-    }
-
-}
-
 
 
 /* ==========================================================
-   RESPONSIVE
+   DARK THEME
 ========================================================== */
 
+body.theme-dark .hero::before {
+    background: radial-gradient(circle,
+            rgba(0, 184, 217, .13) 0%,
+            rgba(0, 184, 217, .05) 45%,
+            transparent 70%);
+}
+
+body.theme-dark .hero-image-img {
+    filter:
+        drop-shadow(0 25px 35px rgba(0, 0, 0, .22)) saturate(1.1);
+}
+
 
 /* ==========================================================
-   TABLET
+   LARGE TABLETS
    1100px and below
 ========================================================== */
 
 @media (max-width: 1100px) {
 
+    .hero {
+        min-height: 560px;
+    }
+
     .hero-content {
-
-        gap: var(--space-8);
-
+        grid-template-columns: 1fr 1fr;
     }
 
     .hero h1 {
+        font-size: clamp(58px, 6.5vw, 82px);
 
-        font-size: var(--fs-5xl);
-
+        letter-spacing: -3px;
     }
 
     .hero-image {
+        height: min(65vh, 520px);
 
-        min-height: 420px;
+        margin-left: -35px;
+    }
 
+    .hero-image-img {
+        max-width: 580px;
     }
 
 }
@@ -265,151 +410,132 @@
 @media (max-width: 800px) {
 
     .hero {
+        height: auto;
+        min-height: auto;
 
-        padding-top: var(--space-8);
-        padding-bottom: var(--space-10);
-
+        padding: 55px 0 35px;
     }
 
     .hero-content {
+        grid-template-columns: 1fr;
 
-        display: flex;
+        height: auto;
+        min-height: auto;
 
-        flex-direction: column;
-
-        align-items: stretch;
-
-        width: 100%;
-
-        gap: var(--space-8);
-
+        gap: 0;
     }
 
     .hero-text {
-
-        flex: none;
-
         width: 100%;
 
-        min-width: 0;
+        text-align: left;
 
+        transform: none;
     }
 
     .hero h1 {
-
-        font-size: var(--fs-4xl);
-
-        line-height: var(--lh-tight);
-
+        width: auto;
         max-width: 100%;
 
-        overflow-wrap: break-word;
+        font-size: clamp(58px, 9.5vw, 82px);
 
+        line-height: .98;
+        letter-spacing: -2.5px;
+
+        margin-bottom: 25px;
     }
 
-    .hero p {
-
-        max-width: 100%;
-
-    }
-
-    .hero-buttons {
-
-        flex-wrap: wrap;
-
+    .hero-overview {
+        margin-top: 25px;
     }
 
     .hero-image {
-
-        flex: none;
-
         width: 100%;
 
-        min-width: 0;
+        height: min(65vw, 430px);
 
-        min-height: 400px;
+        min-height: 0;
 
+        margin: -15px 0 0;
+    }
+
+    .hero-image-img {
+        width: 100%;
+        height: 100%;
+
+        max-width: 550px;
+
+        transform: none;
     }
 
 }
 
 
 /* ==========================================================
-   MOBILE
+   SMALL MOBILE
    500px and below
 ========================================================== */
 
 @media (max-width: 500px) {
 
     .hero {
-
-        padding-top: var(--space-6);
-        padding-bottom: var(--space-8);
-
+        padding: 40px 0 25px;
     }
 
-    .hero-content {
+    .hero-eyebrow {
+        font-size: 19px;
 
-        gap: var(--space-6);
-
-    }
-
-    .hero-badge {
-
-        margin-bottom: var(--space-4);
-
-        padding: 7px 14px;
-
-        font-size: var(--fs-xs);
-
+        margin-bottom: 12px;
     }
 
     .hero h1 {
+        font-size: clamp(46px, 11.5vw, 62px);
 
-        font-size: var(--fs-3xl);
+        line-height: .98;
+        letter-spacing: -2px;
 
-        line-height: 1.15;
-
-        margin-bottom: var(--space-4);
-
+        margin-bottom: 20px;
     }
 
-    .hero p {
+    .hero-overview {
+        max-width: 100%;
 
-        margin-bottom: var(--space-6);
-
-        font-size: var(--fs-sm);
-
-        line-height: var(--lh-loose);
-
+        margin-top: 20px;
     }
 
-    .hero-buttons {
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-        gap: var(--space-3);
-
+    .hero-overview h2 {
+        font-size: 16px;
     }
 
-    .hero-buttons .btn {
-
-        width: 100%;
-
+    .hero-overview p {
+        font-size: 13px;
     }
 
     .hero-image {
+        height: 280px;
 
-        flex: none;
+        margin-top: 0;
+    }
 
+    .hero-image-img {
         width: 100%;
+        max-width: 380px;
+    }
 
-        min-width: 0;
+}
 
-        min-height: 280px;
 
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-text,
+    .hero-image,
+    .hero-image-img {
+        animation: none !important;
+        transition: none !important;
     }
 
 }
