@@ -1,9 +1,7 @@
 
 import "./About.css";
 import Container from "../../components/ui/Container/Container";
-
 import { ArrowUpRight } from "lucide-react";
-
 import { useState, useEffect } from "react";
 
 // Automatically import all farm images
@@ -22,38 +20,89 @@ const farmImages = Object.entries(
     )
     .map(([, image]) => image);
 
+// Preload all farm images
+const preloadedImages = farmImages.map((src) => {
+    const image = new Image();
+    image.src = src;
+    return image;
+});
+
 function About() {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [nextImageIndex, setNextImageIndex] = useState(null);
+    const [isTransitioning, setIsTransitioning] = useState(false);
 
+    // Start the next transition
     useEffect(() => {
-
-        if (farmImages.length <= 1) return;
+        if (farmImages.length <= 1 || isTransitioning) return;
 
         const interval = setInterval(() => {
-            setCurrentImageIndex((previousIndex) =>
-                (previousIndex + 1) % farmImages.length
-            );
+            const nextIndex =
+                (currentImageIndex + 1) % farmImages.length;
+
+            const nextImage = preloadedImages[nextIndex];
+
+            // Wait until the next image is fully loaded
+            if (nextImage?.complete && nextImage.naturalWidth > 0) {
+                setNextImageIndex(nextIndex);
+                setIsTransitioning(true);
+            } else if (nextImage) {
+                const handleLoad = () => {
+                    setNextImageIndex(nextIndex);
+                    setIsTransitioning(true);
+                };
+
+                nextImage.addEventListener("load", handleLoad, {
+                    once: true,
+                });
+            }
         }, 8000);
 
         return () => clearInterval(interval);
+    }, [currentImageIndex, isTransitioning]);
 
-    }, []);
+    // Finish the crossfade after 500ms
+    useEffect(() => {
+        if (!isTransitioning || nextImageIndex === null) return;
+
+        const timeout = setTimeout(() => {
+            setCurrentImageIndex(nextImageIndex);
+            setNextImageIndex(null);
+            setIsTransitioning(false);
+        }, 500);
+
+        return () => clearTimeout(timeout);
+    }, [isTransitioning, nextImageIndex]);
+
     return (
         <section className="about">
             <Container>
-
                 <div className="about-content">
 
                     {/* FARM IMAGE SLIDESHOW */}
                     <div className="about-image">
 
                         {farmImages.length > 0 ? (
-                            <img
-                                key={farmImages[currentImageIndex]}
-                                src={farmImages[currentImageIndex]}
-                                alt="PAL Fish Farm breeding facilities"
-                                className="about-farm-photo"
-                            />
+                            <>
+                                {/* Older / Current image */}
+                                <img
+                                    src={farmImages[currentImageIndex]}
+                                    alt="PAL Fish Farm breeding facilities"
+                                    className={`about-farm-photo ${isTransitioning
+                                        ? "fade-out"
+                                        : "visible"
+                                        }`}
+                                />
+
+                                {/* New image appears over the older image */}
+                                {nextImageIndex !== null && (
+                                    <img
+                                        src={farmImages[nextImageIndex]}
+                                        alt="PAL Fish Farm breeding facilities"
+                                        className="about-farm-photo fade-in"
+                                    />
+                                )}
+                            </>
                         ) : (
                             <div className="about-image-placeholder">
                                 Farm images unavailable
@@ -61,7 +110,6 @@ function About() {
                         )}
 
                     </div>
-
 
                     {/* ABOUT CONTENT */}
                     <div className="about-text">
@@ -92,7 +140,6 @@ function About() {
                             United States.
                         </p>
 
-
                         {/* BUSINESS STATISTICS */}
                         <div className="about-stats">
 
@@ -113,16 +160,12 @@ function About() {
 
                         </div>
 
-
                         {/* SOCIAL MEDIA */}
                         <div className="about-social">
 
                             <div className="about-social-heading">
                                 <h3>Connect With Us</h3>
-
-
                             </div>
-
 
                             <div className="about-social-links">
 
@@ -151,10 +194,8 @@ function About() {
                                     </svg>
 
                                     <span>YouTube</span>
-
                                     <ArrowUpRight size={16} />
                                 </a>
-
 
                                 {/* Facebook */}
                                 <a
@@ -165,21 +206,15 @@ function About() {
                                     aria-label="Visit PAL Fish Farm on Facebook"
                                 >
                                     <span className="facebook-mark">f</span>
-
                                     <span>Facebook</span>
-
                                     <ArrowUpRight size={16} />
                                 </a>
 
                             </div>
-
-
                         </div>
 
                     </div>
-
                 </div>
-
             </Container>
         </section>
     );

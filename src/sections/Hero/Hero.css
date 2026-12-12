@@ -43,6 +43,32 @@
 
 }
 
+
+/* ==========================================================
+   HERO BADGE – HOVER
+========================================================== */
+
+.hero-badge {
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.hero-badge:hover {
+
+    transform: translateY(-3px);
+
+    background: var(--primary-hover);
+
+    box-shadow:
+        0 8px 20px rgba(0, 139, 181, .18);
+
+}
+
+
 .hero h1 {
 
     font-size: var(--fs-6xl);
@@ -75,7 +101,13 @@
 
 }
 
+
+/* ==========================================================
+   HERO IMAGE – PREMIUM INTERACTION
+========================================================== */
+
 .hero-image {
+
     flex: 1;
 
     display: flex;
@@ -89,22 +121,108 @@
 
     border-radius: var(--radius-xl);
 
-    /* Background blending */
-    background: radial-gradient(circle at center,
+    background:
+        radial-gradient(circle at center,
             rgba(0, 120, 255, 0.18) 0%,
             rgba(0, 60, 120, 0.08) 45%,
             transparent 75%);
 
     border: none;
+
+    transition:
+        background .5s ease,
+        transform .4s ease;
+
 }
 
+/* Fish image */
+
 .hero-image-img {
+
     display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
+
     border-radius: inherit;
+
+    transform: scale(1);
+
+    transition:
+        transform .7s cubic-bezier(.2, .7, .3, 1),
+        filter .5s ease;
+
 }
+
+/* Hover effect */
+
+.hero-image:hover .hero-image-img {
+
+    transform: scale(1.055);
+
+    filter: saturate(1.08);
+
+}
+
+/* Aquatic glow */
+
+.hero-image:hover {
+
+    background:
+        radial-gradient(circle at center,
+            rgba(0, 120, 255, 0.24) 0%,
+            rgba(0, 60, 120, 0.11) 45%,
+            transparent 75%);
+
+}
+
+/* ==========================================================
+   HERO IMAGE – ENTRANCE ANIMATION
+========================================================== */
+
+@keyframes heroImageReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px) scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+.hero-image {
+
+    animation: heroImageReveal .8s ease both;
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-image,
+    .hero-image-img,
+    .hero-badge {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+}
+
+
 
 /* ==========================================================
    RESPONSIVE

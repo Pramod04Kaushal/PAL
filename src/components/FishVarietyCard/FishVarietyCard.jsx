@@ -29,12 +29,7 @@ function FishVarietyCard({ variety }) {
                     loading="lazy"
                 />
 
-                {variety.status && (
-                    <span className="fish-variety-status">
-                        <span className="fish-variety-status-dot"></span>
-                        {variety.status}
-                    </span>
-                )}
+
 
             </div>
 
