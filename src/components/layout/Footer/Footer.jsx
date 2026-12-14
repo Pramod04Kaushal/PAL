@@ -17,7 +17,7 @@ import {
 
 function Footer() {
     return (
-        <footer className="footer">
+        <footer className="footer" id="contact">
 
             {/* MAIN FOOTER */}
             <div className="footer-main">
