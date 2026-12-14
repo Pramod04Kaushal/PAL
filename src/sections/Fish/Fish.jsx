@@ -7,7 +7,7 @@ import FishCard from "../../components/FishCard/FishCard";
 
 function Fish() {
     return (
-        <section id="fish-collection" className="fish">
+        <section id="fish" className="fish">
             <Container>
 
                 <SectionHeader

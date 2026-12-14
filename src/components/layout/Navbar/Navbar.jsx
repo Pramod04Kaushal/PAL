@@ -1,11 +1,11 @@
 
 import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+
 import "./Navbar.css";
 
 import Logo from "../../ui/Logo/Logo";
 import ThemeToggle from "../../ui/ThemeToggle/ThemeToggle";
-
-import { Link, useLocation, useNavigate } from "react-router-dom";
 
 function Navbar() {
     const location = useLocation();
@@ -42,7 +42,6 @@ function Navbar() {
     ========================================== */
 
     useEffect(() => {
-        // Keep Our Fish active on fish variety pages
         if (isFishPage) {
             setActiveSection("fish");
             return;
@@ -83,7 +82,6 @@ function Navbar() {
         setMenuOpen(false);
 
         if (location.pathname !== "/") {
-            // Navigate to Home page with the requested section
             navigate("/", {
                 state: { scrollToSection: section },
             });
@@ -91,7 +89,6 @@ function Navbar() {
             return;
         }
 
-        // Already on Home page
         const targetSection = document.getElementById(section);
 
         if (targetSection) {
@@ -111,7 +108,6 @@ function Navbar() {
 
         if (!section || location.pathname !== "/") return;
 
-        // Wait for the Home page to render
         const timeout = setTimeout(() => {
             const targetSection = document.getElementById(section);
 
@@ -144,9 +140,26 @@ function Navbar() {
 
                 {/* LOGO */}
 
-                <div className="navbar-logo">
+                <Link
+                    to="/"
+                    className="navbar-logo"
+                    aria-label="PAL Home"
+                    onClick={(e) => {
+                        setMenuOpen(false);
+                        setActiveSection("home");
+
+                        if (location.pathname === "/") {
+                            e.preventDefault();
+
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth",
+                            });
+                        }
+                    }}
+                >
                     <Logo />
-                </div>
+                </Link>
 
                 {/* NAVIGATION */}
 
@@ -175,7 +188,9 @@ function Navbar() {
 
                     <a
                         href="/#fish"
-                        className={activeSection === "fish" ? "active" : ""}
+                        className={
+                            activeSection === "fish" ? "active" : ""
+                        }
                         onClick={(e) => {
                             e.preventDefault();
                             handleNavigation("fish");
@@ -217,7 +232,6 @@ function Navbar() {
                     >
                         Contact
                     </a>
-
                 </nav>
 
                 {/* RIGHT SIDE */}

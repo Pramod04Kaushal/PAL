@@ -2,12 +2,15 @@
 import { Link } from "react-router-dom";
 import "./FishCard.css";
 
-function FishCard({ fish }) {
+function FishCard({ fish, index = 0 }) {
     return (
         <Link
             to={`/fish/${fish.slug}`}
             className="fish-card"
             aria-label={`View ${fish.name} varieties`}
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay={index * 150}
         >
 
             <div className="fish-image">

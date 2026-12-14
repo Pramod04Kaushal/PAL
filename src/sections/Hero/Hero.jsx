@@ -53,7 +53,7 @@ function Hero() {
                 <button
                     className="hero-scroll"
                     onClick={() => {
-                        document.getElementById("fish-collection")?.scrollIntoView({
+                        document.getElementById("fish")?.scrollIntoView({
                             behavior: "smooth"
                         });
                     }}
