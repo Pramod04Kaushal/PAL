@@ -49,6 +49,15 @@
 
 
 /* ==========================================================
+   SCROLL OFFSET
+========================================================== */
+
+#fish-collection {
+    scroll-margin-top: var(--header-height);
+}
+
+
+/* ==========================================================
    TABLET
 ========================================================== */
 
@@ -56,7 +65,7 @@
 
     .fish-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-6);
+        gap: 20px;
     }
 
 }
@@ -69,39 +78,6 @@
 @media (max-width: 700px) {
 
     .fish {
-        padding: 45px 0 55px;
-    }
-
-    .fish .section-header {
-        margin-bottom: 38px;
-    }
-
-    .fish .section-title {
-        font-size: var(--fs-3xl);
-        line-height: 1.15;
-    }
-
-    .fish .section-description {
-        max-width: 520px;
-        font-size: 15px;
-        line-height: 1.65;
-    }
-
-    .fish-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-    }
-
-}
-
-
-/* ==========================================================
-   SMALL MOBILE
-========================================================== */
-
-@media (max-width: 500px) {
-
-    .fish {
         padding: 38px 0 45px;
     }
 
@@ -111,18 +87,150 @@
 
     .fish .section-title {
         font-size: clamp(27px, 7vw, 32px);
+        line-height: 1.15;
     }
 
     .fish .section-description {
+        max-width: 520px;
         font-size: 14px;
         line-height: 1.65;
     }
 
-    /* Keep two columns on small mobile */
+    /* Two-column grid */
 
-    .fish-grid {
+    .fish .fish-grid {
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
+    }
+
+    .fish .fish-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+/* ==========================================================
+   FISH CARD - MOBILE
+========================================================== */
+
+@media (max-width: 600px) {
+
+    .fish {
+        padding: 32px 0 40px;
+    }
+
+    .fish .section-header {
+        margin-bottom: 26px;
+    }
+
+    .fish .section-badge {
+        font-size: 12px;
+        padding: 7px 15px;
+    }
+
+    .fish .section-title {
+        font-size: clamp(26px, 7vw, 30px);
+        margin-bottom: 12px;
+    }
+
+    .fish .section-description {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Taller fish images */
+
+    .fish .fish-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: .9 / 1;
+        overflow: hidden;
+    }
+
+    .fish .fish-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Card information */
+
+    .fish .fish-info {
+        padding: 14px;
+    }
+
+    .fish .fish-category {
+        padding: 6px 10px;
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+
+    .fish .fish-name {
+        font-size: 15px;
+        line-height: 1.3;
+        margin: 10px 0 7px;
+    }
+
+    .fish .fish-description {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* Availability status */
+
+    .fish .fish-status {
+        top: 10px;
+        right: 10px;
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    /* Card button */
+
+    .fish .fish-button {
+        margin-top: 12px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width: 380px) {
+
+    .fish {
+        padding: 26px 0 35px;
+    }
+
+    .fish .fish-grid {
+        gap: 10px;
+    }
+
+    .fish .fish-info {
+        padding: 11px;
+    }
+
+    .fish .fish-name {
+        font-size: 14px;
+    }
+
+    .fish .fish-description {
+        font-size: 11px;
+    }
+
+    .fish .fish-status {
+        top: 8px;
+        right: 8px;
+        padding: 5px 7px;
+        font-size: 9px;
     }
 
 }
@@ -145,22 +253,89 @@
 
 
 /* ==========================================================
-   SCROLL OFFSET
+   FISH CARD ENTRANCE ANIMATION
 ========================================================== */
 
-#fish-collection {
-    scroll-margin-top: var(--header-height);
+@keyframes fishCardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fish .fish-card {
+    opacity: 0;
+    animation: fishCardReveal .7s ease forwards;
+}
+
+/* Staggered entrance */
+
+.fish .fish-card:nth-child(1) {
+    animation-delay: .1s;
+}
+
+.fish .fish-card:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.fish .fish-card:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.fish .fish-card:nth-child(4) {
+    animation-delay: .4s;
 }
 
 
-/* MOBILE GRID TEST */
+/* ==========================================================
+   CARD HOVER EFFECT
+========================================================== */
 
-@media screen and (max-width: 700px) {
+@media (hover: hover) {
 
-    .fish .fish-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 14px !important;
+    .fish .fish-card {
+        transition:
+            transform .35s ease,
+            box-shadow .35s ease,
+            border-color .35s ease;
+    }
+
+    .fish .fish-card:hover {
+        transform: translateY(-7px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .fish .fish-image img {
+        transition: transform .5s ease;
+    }
+
+    .fish .fish-card:hover .fish-image img {
+        transform: scale(1.06);
+    }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fish .fish-card {
+        opacity: 1;
+        animation: none;
+        transition: none;
+    }
+
+    .fish .fish-image img {
+        transition: none;
     }
 
 }

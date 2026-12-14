@@ -1,7 +1,98 @@
+/* ==========================================================
+   FISH VARIETIES HERO
+========================================================== */
+
 .fish-varieties-hero {
-
     padding-top: var(--space-13);
-
     padding-bottom: var(--space-8);
+}
+
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (max-width: 800px) {
+
+    .fish-varieties-hero {
+        padding-top: 24px;
+        padding-bottom: 32px;
+    }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 500px) {
+
+    .fish-varieties {
+        padding-top: calc(var(--header-height) + 12px);
+        padding-bottom: 40px;
+    }
+
+    .fish-varieties-hero {
+        padding-top: 16px;
+        padding-bottom: 24px;
+    }
+
+    .fish-varieties-hero-image {
+        min-height: 240px;
+    }
+
+    .fish-varieties-hero-info {
+        padding: 20px;
+    }
+
+    .fish-varieties-hero-info h1 {
+        font-size: 28px;
+        line-height: 1.15;
+    }
+
+    .fish-varieties-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .fish-varieties-heading {
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .fish-varieties-heading h2 {
+        font-size: 26px;
+    }
+
+    .fish-varieties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+}
+
+
+/* ==========================================================
+   EXTRA SMALL MOBILE
+========================================================== */
+
+@media (max-width: 350px) {
+
+    .fish-varieties-hero-image {
+        min-height: 210px;
+    }
+
+    .fish-varieties-hero-info {
+        padding: 15px;
+    }
+
+    .fish-varieties-hero-info h1 {
+        font-size: 24px;
+    }
+
+    .fish-varieties-grid {
+        grid-template-columns: 1fr;
+    }
 
 }
