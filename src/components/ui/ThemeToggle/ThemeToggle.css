@@ -1,39 +1,60 @@
 /* ==========================================================
-   THEME TOGGLE
+   THEME TOGGLE – TRANSPARENT DESIGN
 ========================================================== */
 
 .theme-toggle {
 
     width: 48px;
-
     height: 48px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     border-radius: 50%;
 
-    border: 1px solid var(--border);
-
-    background: var(--bg-card);
+    /* Transparent button */
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
 
     color: var(--text);
 
     cursor: pointer;
 
-    transition: all var(--transition);
-
+    transition:
+        color .3s ease,
+        transform .3s ease,
+        background .3s ease,
+        border-color .3s ease;
 }
+
+/* Hover Effect */
 
 .theme-toggle:hover {
 
-    background: var(--primary);
+    background: color-mix(in srgb,
+            var(--primary) 10%,
+            transparent);
 
-    color: #fff;
+    border-color: color-mix(in srgb,
+            var(--primary) 25%,
+            transparent);
+
+    color: var(--primary);
 
     transform: rotate(180deg);
+}
 
+/* Click Effect */
+
+.theme-toggle:active {
+    transform: scale(.92);
+}
+
+/* Accessibility */
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
 }
