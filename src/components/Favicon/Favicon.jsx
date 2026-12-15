@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-import logoDark from "../../assets/images/logo/logo-dark.png";
-import logoLight from "../../assets/images/logo/logo-light.png";
+import logoDark from "../../assets/Optimized images/logo/logo-dark_result.webp";
+import logoLight from "../../assets/Optimized images/logo/logo-light_result.webp";
 
 function Favicon() {
 
