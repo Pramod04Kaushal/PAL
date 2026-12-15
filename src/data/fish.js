@@ -1,13 +1,13 @@
 
-import bettaImage from "../assets/images/fish/betta4.jpg";
-import guppyImage from "../assets/images/fish/guppy6.jpg";
+import bettaImage from "../assets/images/fish/bettafish6.png";
+import guppyImage from "../assets/images/fish/guppy6copy.jpg";
 import mollyImage from "../assets/images/fish/molly1.jpg";
 import goldfishImage from "../assets/images/fish/goldfish.jpg";
 
 const fishData = [
     {
         id: 1,
-        name: "Betta Fish",
+        name: "Betta",
         slug: "betta",
         category: "Freshwater",
         description: "Vibrant colours and elegant flowing fins.",
@@ -19,7 +19,7 @@ const fishData = [
 
     {
         id: 2,
-        name: "Guppy Fish",
+        name: "Guppy",
         slug: "guppy",
         category: "Freshwater",
         description: "Colourful guppies available in multiple varieties.",
@@ -31,7 +31,7 @@ const fishData = [
 
     {
         id: 3,
-        name: "Molly Fish",
+        name: "Molly",
         slug: "molly",
         category: "Freshwater",
         description: "Hardy freshwater fish with attractive colours.",
