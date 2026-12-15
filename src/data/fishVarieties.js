@@ -3,34 +3,34 @@
 // BETTA IMAGES
 // ==========================================
 
-import halfmoonBettaImage from "../assets/images/fish/varieties/halfmoon.png";
-import crowntailBettaImage from "../assets/images/fish/varieties/Crowntail.png";
+import halfmoonBettaImage from "../assets/Optimized images/fish/varieties/halfmoon_result.webp";
+import crowntailBettaImage from "../assets/Optimized images/fish/varieties/Crowntail_result.webp";
 
+import bluePlakatImage from "../assets/Optimized images/fish/varieties/blue plakat_result.webp";
+import redPlakatImage from "../assets/Optimized images/fish/varieties/red plakat_result.webp";
+import whitePlakatImage from "../assets/Optimized images/fish/varieties/white plakat_result.webp";
 
-import bluePlakatImage from "../assets/images/fish/varieties/blue plakat.png";
-import redPlakatImage from "../assets/images/fish/varieties/red plakat.png";
-import whitePlakatImage from "../assets/images/fish/varieties/white plakat.png";
 
 // ==========================================
 // GUPPY IMAGES
 // ==========================================
 
+import redGuppyImage from "../assets/Optimized images/fish/varieties/redguppy_result.webp";
+import redTuxedoImage from "../assets/Optimized images/fish/varieties/redtuxedo_result.webp";
+import redNeonImage from "../assets/Optimized images/fish/varieties/red neon_result.webp";
+import greenCobraImage from "../assets/Optimized images/fish/varieties/greencobra_result.webp";
+import yellowGuppyImage from "../assets/Optimized images/fish/varieties/yellow_result.webp";
+import blueNeonImage from "../assets/Optimized images/fish/varieties/blue neon_result.webp";
+import sunsetGuppyImage from "../assets/Optimized images/fish/varieties/sunset_result.webp";
+import pinkTuxedoImage from "../assets/Optimized images/fish/varieties/pink tuxedo_result.webp";
 
-import redGuppyImage from "../assets/images/fish/varieties/redguppy.png";
-import redTuxedoImage from "../assets/images/fish/varieties/redtuxedo.png";
-import redNeonImage from "../assets/images/fish/varieties/red neon.png";
-import greenCobraImage from "../assets/images/fish/varieties/greencobra.png";
-import yellowGuppyImage from "../assets/images/fish/varieties/yellow.png";
-import blueNeonImage from "../assets/images/fish/varieties/blue neon.png";
-import sunsetGuppyImage from "../assets/images/fish/varieties/sunset.png";
-import pinkTuxedoImage from "../assets/images/fish/varieties/pink tuxedo.png";
 
 // ==========================================
 // MOLLY IMAGES
 // ==========================================
 
-import balloonMollyImage from "../assets/images/fish/varieties/balloon molly.png";
-import orangeMollyImage from "../assets/images/fish/varieties/orange molly.png";
+import balloonMollyImage from "../assets/Optimized images/fish/varieties/balloon molly_result.webp";
+import orangeMollyImage from "../assets/Optimized images/fish/varieties/orange molly_result.webp";
 
 
 // ==========================================
@@ -58,7 +58,6 @@ const fishVarieties = {
             status: "Available",
             youtubeUrl: ""
         },
-
         {
             id: 3,
             name: "Blue Plakat",

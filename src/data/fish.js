@@ -1,8 +1,17 @@
 
-import bettaImage from "../assets/images/fish/bettafish6.png";
-import guppyImage from "../assets/images/fish/guppy6copy.jpg";
-import mollyImage from "../assets/images/fish/molly1.jpg";
-import goldfishImage from "../assets/images/fish/goldfish.jpg";
+// ==========================================
+// FISH IMAGES (OPTIMIZED WEBP)
+// ==========================================
+
+import bettaImage from "../assets/Optimized images/fish/bettafish6_result.webp";
+import guppyImage from "../assets/Optimized images/fish/guppy6copy_result.webp";
+import mollyImage from "../assets/Optimized images/fish/molly1_result.webp";
+import goldfishImage from "../assets/Optimized images/fish/goldfish_result.webp";
+
+
+// ==========================================
+// FISH DATA
+// ==========================================
 
 const fishData = [
     {
