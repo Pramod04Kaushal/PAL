@@ -91,7 +91,8 @@
 
     border-radius: 50px;
 
-    background: var(--bg-card);
+    /* Transparent search bar */
+    background: transparent;
 
     transition:
         width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
