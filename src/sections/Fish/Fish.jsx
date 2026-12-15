@@ -11,8 +11,8 @@ function Fish() {
             <Container>
 
                 <SectionHeader
-                    badge="OUR COLLECTION"
-                    title="Explore Our Fish"
+                    title="Our Fish"
+                    highlight="Collection"
                     description="Discover our premium collection of freshwater ornamental fish, carefully bred for vibrant colours, excellent health and exceptional quality."
                     align="center"
                 />

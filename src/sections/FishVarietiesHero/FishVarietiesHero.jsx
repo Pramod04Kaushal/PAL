@@ -1,3 +1,4 @@
+
 import "./FishVarietiesHero.css";
 
 import Container from "../../components/ui/Container/Container";
@@ -10,8 +11,7 @@ function FishVarietiesHero() {
             <Container>
 
                 <SectionHeader
-                    badge="Our Fish"
-                    title="Explore Our Fish Varieties"
+                    title="Our Fish Collection"
                     description="Discover our collection of freshwater and ornamental fish, carefully bred and selected at PAL Fish Farm."
                     align="center"
                 />

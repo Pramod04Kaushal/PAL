@@ -15,17 +15,18 @@
     margin-bottom: var(--space-10);
 }
 
-.fish .section-badge {
-    letter-spacing: 0.08em;
-    font-weight: var(--fw-semibold);
-}
-
 .fish .section-title {
     font-size: var(--fs-4xl);
     font-weight: var(--fw-bold);
     line-height: var(--lh-tight);
     letter-spacing: -0.025em;
     margin-bottom: var(--space-4);
+}
+
+/* Highlighted title */
+
+.fish .section-title-highlight {
+    color: var(--primary);
 }
 
 .fish .section-description {
@@ -96,8 +97,6 @@
         line-height: 1.65;
     }
 
-    /* Two-column grid */
-
     .fish .fish-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -124,11 +123,6 @@
 
     .fish .section-header {
         margin-bottom: 26px;
-    }
-
-    .fish .section-badge {
-        font-size: 12px;
-        padding: 7px 15px;
     }
 
     .fish .section-title {
@@ -237,26 +231,11 @@
 
 
 /* ==========================================================
-   ACCESSIBILITY
-========================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .fish-card,
-    .fish-image img,
-    .fish-overlay,
-    .fish-arrow-button {
-        transition: none !important;
-    }
-
-}
-
-
-/* ==========================================================
    FISH CARD ENTRANCE ANIMATION
 ========================================================== */
 
 @keyframes fishCardReveal {
+
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -266,6 +245,7 @@
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
 .fish .fish-card {
@@ -323,7 +303,7 @@
 
 
 /* ==========================================================
-   REDUCED MOTION
+   ACCESSIBILITY - REDUCED MOTION
 ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {

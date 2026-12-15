@@ -1,3 +1,4 @@
+
 import "./SectionHeader.css";
 
 function SectionHeader({
@@ -9,9 +10,11 @@ function SectionHeader({
     return (
         <div className={`section-header ${align}`}>
 
-            <span className="section-badge">
-                {badge}
-            </span>
+            {badge && (
+                <span className="section-badge">
+                    {badge}
+                </span>
+            )}
 
             <h2 className="section-title">
                 {title}

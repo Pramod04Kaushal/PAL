@@ -4,7 +4,7 @@
 // ==========================================
 
 import halfmoonBettaImage from "../assets/images/fish/varieties/halfmoon.png";
-import crowntailBettaImage from "../assets/images/fish/varieties/crowntail.png";
+import crowntailBettaImage from "../assets/images/fish/varieties/Crowntail.png";
 
 
 import bluePlakatImage from "../assets/images/fish/varieties/blue plakat.png";
