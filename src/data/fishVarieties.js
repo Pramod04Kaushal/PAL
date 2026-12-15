@@ -18,6 +18,7 @@ import whitePlakatImage from "../assets/images/fish/varieties/white plakat.png";
 
 import redGuppyImage from "../assets/images/fish/varieties/redguppy.png";
 import redTuxedoImage from "../assets/images/fish/varieties/redtuxedo.png";
+import redNeonImage from "../assets/images/fish/varieties/red neon.png";
 import greenCobraImage from "../assets/images/fish/varieties/greencobra.png";
 import yellowGuppyImage from "../assets/images/fish/varieties/yellow.png";
 import blueNeonImage from "../assets/images/fish/varieties/blue neon.png";
@@ -45,14 +46,14 @@ const fishVarieties = {
     betta: [
         {
             id: 1,
-            name: "Halfmoon Betta",
+            name: "Halfmoon",
             image: halfmoonBettaImage,
             status: "Available",
             youtubeUrl: ""
         },
         {
             id: 2,
-            name: "Crowntail Betta",
+            name: "Crowntail",
             image: crowntailBettaImage,
             status: "Available",
             youtubeUrl: ""
@@ -60,21 +61,21 @@ const fishVarieties = {
 
         {
             id: 3,
-            name: "Blue Plakat Betta",
+            name: "Blue Plakat",
             image: bluePlakatImage,
             status: "Available",
             youtubeUrl: ""
         },
         {
             id: 4,
-            name: "White Plakat Betta",
+            name: "White Plakat",
             image: whitePlakatImage,
             status: "Available",
             youtubeUrl: ""
         },
         {
             id: 5,
-            name: "Red Plakat Betta",
+            name: "Red Plakat",
             image: redPlakatImage,
             status: "Available",
             youtubeUrl: ""
@@ -89,52 +90,59 @@ const fishVarieties = {
     guppy: [
         {
             id: 1,
-            name: "Red Tuxedo Guppy",
+            name: "Red Tuxedo",
             image: redTuxedoImage,
             status: "Available",
             youtubeUrl: "https://youtu.be/7peJoI3B1qs?si=vGte9QlTu0BzN3Ec"
         },
         {
             id: 2,
-            name: "Green Cobra Guppy",
+            name: "Green Cobra",
             image: greenCobraImage,
             status: "Available",
             youtubeUrl: "https://youtu.be/UOFx8Ott7ko?si=XB4P8Gb89oAADAI-"
         },
         {
             id: 3,
-            name: "Yellow Guppy",
+            name: "Yellow",
             image: yellowGuppyImage,
             status: "Available",
             youtubeUrl: "https://youtu.be/mbtLTsLnvac?si=IrcjZ0stZ7layoxv"
         },
         {
             id: 4,
-            name: "Blue Neon Guppy",
+            name: "Blue Neon",
             image: blueNeonImage,
             status: "Available",
             youtubeUrl: "https://youtu.be/lojTXMZHUmU?si=nPT9yaHaVXeLk74w"
         },
         {
             id: 5,
-            name: "Sunset Guppy",
+            name: "Sunset",
             image: sunsetGuppyImage,
             status: "Available",
             youtubeUrl: "https://youtu.be/4xit8BN0vKY?si=XSlCs5m8CkMBmQJb"
         },
         {
             id: 6,
-            name: "Red Guppy",
+            name: "Red",
             image: redGuppyImage,
             status: "Available",
-            youtubeUrl: "https://youtu.be/DLYA1TZTM4k?si=fuc9gUfnL9N0O1Qi"
+            youtubeUrl: "https://youtu.be/QVk5X6hITpY?si=2X-C-UinVO_Jqe0H"
         },
         {
             id: 7,
-            name: "Pink Tuxedo Guppy",
+            name: "Pink Tuxedo",
             image: pinkTuxedoImage,
             status: "Available",
             youtubeUrl: "https://youtu.be/DLYA1TZTM4k?si=lX-hXpHdPtx-PRE0"
+        },
+        {
+            id: 8,
+            name: "Red Neon",
+            image: redNeonImage,
+            status: "Available",
+            youtubeUrl: "https://youtu.be/cIVdUCQ87GQ?si=H-Mepqzgr8nSszcR"
         },
     ],
 
@@ -192,24 +200,7 @@ const fishVarieties = {
     // ======================================
 
     goldfish: [
-        {
-            id: 1,
-            name: "Oranda Goldfish",
-            status: "Available",
-            youtubeUrl: ""
-        },
-        {
-            id: 2,
-            name: "Ranchu Goldfish",
-            status: "Available",
-            youtubeUrl: ""
-        },
-        {
-            id: 3,
-            name: "Ryukin Goldfish",
-            status: "Available",
-            youtubeUrl: ""
-        },
+
     ],
 
 };
