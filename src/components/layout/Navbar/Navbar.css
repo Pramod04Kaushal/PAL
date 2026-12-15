@@ -2,13 +2,7 @@
    NAVBAR – AQUATIC GLASS DESIGN
 ========================================================== */
 
-
-/* ==========================================================
-   NAVBAR – SEAMLESS PAGE BACKGROUND
-========================================================== */
-
 .navbar {
-
     position: fixed;
     top: 0;
     left: 0;
@@ -18,22 +12,21 @@
 
     z-index: var(--z-fixed);
 
-    /* Match the website background */
     background: transparent;
-
     color: var(--text);
 
-    /* Remove glass effect */
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 
     border-bottom: 1px solid transparent;
-
     box-shadow: none;
 
     transition:
         color var(--transition),
-        background var(--transition);
+        background .3s ease,
+        backdrop-filter .3s ease,
+        -webkit-backdrop-filter .3s ease,
+        box-shadow .3s ease;
 }
 
 
@@ -42,7 +35,6 @@
 ========================================================== */
 
 .navbar-container {
-
     height: 100%;
 
     display: flex;
@@ -53,50 +45,33 @@
 }
 
 .navbar-logo {
-
     display: flex;
     align-items: center;
-
 }
 
-
-/* ==========================================================
-   LOGO HOVER
-========================================================== */
-
 .navbar-logo img {
-
     transition:
         transform .35s ease,
         opacity .35s ease;
-
 }
 
 .navbar-logo:hover img {
-
     transform: scale(1.08);
-
     opacity: .85;
-
-}
-
-
-.navbar-links {
-
-    display: flex;
-    align-items: center;
-
-    gap: var(--space-8);
-
 }
 
 
 /* ==========================================================
-   NAVIGATION LINKS – PREMIUM HOVER
+   NAVIGATION LINKS
 ========================================================== */
 
-.navbar-links a {
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
 
+.navbar-links a {
     position: relative;
 
     color: var(--text);
@@ -107,17 +82,14 @@
     text-decoration: none;
 
     transition: color .3s ease;
-
 }
 
 /* Animated underline */
 
 .navbar-links a::after {
-
     content: "";
 
     position: absolute;
-
     left: 0;
     bottom: -8px;
 
@@ -125,48 +97,36 @@
     height: 2px;
 
     border-radius: var(--radius-pill);
-
     background: var(--primary);
 
     transform: scaleX(0);
     transform-origin: center;
 
     transition: transform .35s ease;
-
 }
 
 /* Hover */
 
 .navbar-links a:hover {
-
     color: var(--primary);
-
 }
 
 .navbar-links a:hover::after {
-
     transform: scaleX(1);
-
 }
 
 /* Active */
 
 .navbar-links a.active {
-
     color: var(--primary);
-
 }
 
 .navbar-links a.active::after {
-
     transform: scaleX(1);
 
     box-shadow:
         0 0 10px color-mix(in srgb, var(--primary) 35%, transparent);
-
 }
-
-
 
 
 /* ==========================================================
@@ -174,23 +134,17 @@
 ========================================================== */
 
 .navbar-right {
-
     display: flex;
-
     align-items: center;
-
     gap: var(--space-4);
-
-
 }
+
 
 /* ==========================================================
    MOBILE MENU BUTTON
 ========================================================== */
 
-
 .navbar-menu-button {
-
     display: none;
 
     width: 44px;
@@ -213,11 +167,9 @@
         border-color .3s ease,
         color .3s ease,
         transform .3s ease;
-
 }
 
 .navbar-menu-button:hover {
-
     border-color: var(--primary);
 
     background: color-mix(in srgb,
@@ -225,128 +177,47 @@
             var(--bg-card));
 
     color: var(--primary);
-
     transform: translateY(-2px);
-
 }
 
 .navbar-menu-button:active {
-
     transform: scale(.95);
-
 }
 
 .navbar-menu-button span {
-
     width: 20px;
     height: 2px;
 
     border-radius: var(--radius-pill);
-
     background: currentColor;
 
     transition:
         transform .35s cubic-bezier(.4, 0, .2, 1),
         opacity .25s ease,
         background .3s ease;
-
-}
-
-
-.navbar-menu-button:hover {
-
-    border-color: var(--primary);
-
-    background: color-mix(in srgb,
-            var(--primary) 10%,
-            var(--bg-card));
-
-    color: var(--primary);
-
-    transform: translateY(-2px);
-
-}
-
-.navbar-menu-button:active {
-
-    transform: scale(.95);
-
-}
-
-
-.navbar-menu-button span {
-
-    width: 20px;
-    height: 2px;
-
-    border-radius: var(--radius-pill);
-
-    background: currentColor;
-
-    transition:
-        transform var(--transition),
-        opacity var(--transition);
-
-}
-
-
-.navbar-menu-button span {
-
-    transition:
-        transform .35s cubic-bezier(.4, 0, .2, 1),
-        opacity .25s ease,
-        background .3s ease;
-
 }
 
 .navbar-menu-button:hover span {
-
     background: var(--primary);
-
 }
 
 
 /* ==========================================================
-   ACCESSIBILITY – REDUCED MOTION
-========================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .navbar,
-    .navbar *,
-    .navbar *::before,
-    .navbar *::after {
-
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-
-    }
-
-}
-
-
-/* ==========================================================
-   TABLET
+   TABLET – MOBILE NAVIGATION
 ========================================================== */
 
 @media (max-width: 900px) {
 
     .navbar-menu-button {
-
         display: flex;
-
     }
 
     .navbar-right {
-
         margin-left: auto;
-
         gap: 10px;
-
     }
 
     .navbar-links {
-
         position: absolute;
 
         top: calc(var(--header-height) + 10px);
@@ -355,16 +226,14 @@
         right: 20px;
 
         display: flex;
-
         flex-direction: column;
-
         align-items: stretch;
 
         gap: 4px;
-
         padding: 10px;
 
         /* Glass dropdown */
+
         background:
             radial-gradient(ellipse at top right,
                 color-mix(in srgb, var(--primary) 12%, transparent),
@@ -375,7 +244,6 @@
         -webkit-backdrop-filter: blur(24px) saturate(150%);
 
         border: 1px solid var(--border);
-
         border-radius: var(--radius-lg);
 
         box-shadow: var(--shadow-lg);
@@ -389,52 +257,38 @@
             opacity var(--transition),
             visibility var(--transition),
             transform var(--transition);
-
     }
 
     .navbar-links.open {
-
         opacity: 1;
-
         visibility: visible;
-
         transform: translateY(0);
-
     }
 
     .navbar-links a {
-
         width: 100%;
-
         padding: 14px 16px;
 
         border-radius: var(--radius-md);
-
     }
 
     .navbar-links a:hover {
-
         background: color-mix(in srgb,
                 var(--primary) 9%,
                 transparent);
-
     }
 
     .navbar-links a.active {
-
         background: color-mix(in srgb,
                 var(--primary) 12%,
                 transparent);
-
     }
 
     .navbar-links a.active::after {
-
         display: none;
-
     }
-
 }
+
 
 /* ==========================================================
    MOBILE
@@ -443,84 +297,72 @@
 @media (max-width: 500px) {
 
     .navbar-links {
-
         left: 16px;
         right: 16px;
-
     }
 
     .navbar-menu-button {
-
         width: 42px;
         height: 42px;
-
     }
-
 }
+
 
 /* ==========================================================
    HAMBURGER → CLOSE ICON
 ========================================================== */
 
 .navbar-menu-button.open span:nth-child(1) {
-
     transform: translateY(7px) rotate(45deg);
-
 }
 
 .navbar-menu-button.open span:nth-child(2) {
-
     opacity: 0;
-
 }
 
 .navbar-menu-button.open span:nth-child(3) {
-
     transform: translateY(-7px) rotate(-45deg);
-
 }
+
 
 /* ==========================================================
    DARK THEME REFINEMENT
 ========================================================== */
 
 body.theme-dark .navbar {
-
     box-shadow:
         0 4px 25px rgba(0, 0, 0, 0.12),
         0 1px 0 rgba(0, 184, 217, 0.04);
-
-}
-
-
-
-/* ==========================================================
-   NAVBAR - SCROLL BACKGROUND BLUR
-========================================================== */
-
-.navbar {
-    transition:
-        background .3s ease,
-        backdrop-filter .3s ease,
-        -webkit-backdrop-filter .3s ease,
-        box-shadow .3s ease;
 }
 
 
 /* ==========================================================
-   SCROLL BLUR - NO SOLID BACKGROUND
+   SCROLL BACKGROUND BLUR
 ========================================================== */
 
 body.theme-dark .navbar.navbar-scrolled,
 body.theme-light .navbar.navbar-scrolled {
-
     background: transparent;
 
-    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 
     border-bottom: none;
-
     box-shadow: none;
+}
 
+
+/* ==========================================================
+   ACCESSIBILITY – REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar,
+    .navbar *,
+    .navbar *::before,
+    .navbar *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }
